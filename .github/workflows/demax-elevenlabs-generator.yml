@@ -20,10 +20,12 @@ on:
         description: Voice ID nemackog glasa (ili repo variable ELEVENLABS_DE_VOICE_ID)
         type: string
         required: false
+        default: DEZHhPbmb8LVZmWufkCh
       sr:
         description: Voice ID srpskog glasa (ili repo variable ELEVENLABS_SR_VOICE_ID)
         type: string
         required: false
+        default: 0jvpZ98RZwx5FBOSZAc3
       model:
         description: ElevenLabs model
         type: choice
