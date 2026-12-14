@@ -2,9 +2,13 @@ name: DE-MAX Audio Generator
 on:
   workflow_dispatch:
     inputs:
+      reci:
+        description: 'Unesi parove: der Name | ime; lernen | uciti (ili po jedan par u redu)'
+        type: string
+        required: false
       lesson:
-        description: Direktan link De-Max HTML lekcije
-        required: true
+        description: Direktan link (koristi se samo ako polje reci ostane prazno)
+        required: false
         default: https://nemackidemax13-oss.github.io/A1-nivo/DE-MAX-WORTTRAINER-A1/lektion-1-pearl-white.html
       de:
         description: Nemacki Piper glas
@@ -31,7 +35,7 @@ on:
       mode:
         description: Probe (5 parova) ili full (cela lekcija)
         type: choice
-        default: probe
+        default: full
         options:
           - probe
           - full
@@ -58,10 +62,11 @@ jobs:
       - name: Generate selected voices
         env:
           LESSON: ${{ inputs.lesson }}
+          WORD_PAIRS: ${{ inputs.reci }}
           DE_VOICE: ${{ inputs.de }}
           SR_VOICE: ${{ inputs.sr }}
           MODE: ${{ inputs.mode }}
-        run: python DE-MAX-WORTTRAINER-A1/audio-generator/generate.py --lesson "$LESSON" --de "$DE_VOICE" --sr "$SR_VOICE" --mode "$MODE"
+        run: python DE-MAX-WORTTRAINER-A1/audio-generator/generate.py --lesson "$LESSON" --words "$WORD_PAIRS" --de "$DE_VOICE" --sr "$SR_VOICE" --mode "$MODE"
       - name: Save trial package
         uses: actions/upload-artifact@v4
         with:
