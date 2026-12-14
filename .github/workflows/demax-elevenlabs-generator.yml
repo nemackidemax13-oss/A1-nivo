@@ -84,41 +84,6 @@ jobs:
           retention-days: 14
           if-no-files-found: error
   publish:
-        description: Objavi javni link (full; potvrdjujem prava koriscenja izabranih glasova)
-        type: boolean
-        default: false
-permissions:
-  contents: read
-jobs:
-  generate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install Piper and FFmpeg
-        run: |
-          python -m pip install "piper-tts>=1.9,<2"
-          sudo apt-get update -q
-          sudo apt-get install -y ffmpeg
-      - name: Generate selected voices
-        env:
-          LESSON: ${{ inputs.lesson }}
-          WORD_PAIRS: ${{ inputs.reci }}
-          DE_VOICE: ${{ inputs.de }}
-          SR_VOICE: ${{ inputs.sr }}
-          MODE: ${{ inputs.mode }}
-        run: python DE-MAX-WORTTRAINER-A1/audio-generator/generate.py --lesson "$LESSON" --words "$WORD_PAIRS" --de "$DE_VOICE" --sr "$SR_VOICE" --mode "$MODE"
-      - name: Save trial package
-        uses: actions/upload-artifact@v4
-        with:
-          name: DE-MAX-ElevenLabs-${{ github.run_number }}
-          path: audio-output/
-          retention-days: 7
-          if-no-files-found: error
-  publish:
     if: ${{ inputs.publish && inputs.mode == 'full' }}
     needs: generate
     runs-on: ubuntu-latest
