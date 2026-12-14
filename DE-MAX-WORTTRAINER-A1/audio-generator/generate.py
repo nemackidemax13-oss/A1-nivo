@@ -29,6 +29,29 @@ def words(html):
     if not isinstance(data,list) or not 1<=len(data)<=2000 or not all(isinstance(w,list) and len(w)==2 and all(isinstance(t,str) and t.strip() and len(t)<=500 for t in w) for w in data):
         raise ValueError("Neispravan spisak reči.")
     return data
+def manual_words(raw):
+    pairs=[]
+    for i,line in enumerate(re.split(r"[\r\n;]+",raw),1):
+        line=line.strip()
+        if not line: continue
+        fields=re.split(r"\s*(?:\||=|\t| → | – | — | - )\s*",line,maxsplit=1)
+        if len(fields)!=2 or not all(t.strip() for t in fields):
+            raise ValueError(f"Par {i}: koristi format nemacka rec | srpski prevod.")
+        pair=[t.strip() for t in fields]
+        if any(len(t)>500 for t in pair): raise ValueError(f"Par {i} je predugacak.")
+        if pair not in pairs: pairs.append(pair)
+    if not 1<=len(pairs)<=2000: raise ValueError("Unesi od 1 do 2000 parova reci.")
+    return pairs
+def manual_html(pairs):
+    html=(ROOT/"DE-MAX-WORTTRAINER-A1/lektion-1-pearl-white.html").read_text(encoding="utf-8")
+    m=re.search(r'\bconst\s+WORDS\s*=\s*',html)
+    if not m: raise ValueError("Sablon nema WORDS niz.")
+    _,end=json.JSONDecoder().raw_decode(html[m.end():])
+    payload=json.dumps(pairs,ensure_ascii=False).replace("<",r"\u003c")
+    html=html[:m.end()]+payload+html[m.end()+end:]
+    html=html.replace("Lekcija 1 · A1","Moje reči").replace("A1 · Lekcija 1","Moje reči").replace("Lekcija 1","Moje reči")
+    html=html.replace('id="remaining">91<',f'id="remaining">{len(pairs)}<').replace('aria-valuemax="91"',f'aria-valuemax="{len(pairs)}"')
+    return html
 def voice_model(code,lang,models,out):
     model,_,speaker=code.partition(":")
     if not re.fullmatch(lang+r"_[A-Z]{2}-[a-z0-9_]+-(?:x_low|low|medium|high)",model):
@@ -46,9 +69,13 @@ def voice_model(code,lang,models,out):
     return PiperVoice.load(str(dest)),SynthesisConfig(speaker_id=sid,length_scale=1.0)
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--lesson",required=True);p.add_argument("--de",required=True);p.add_argument("--sr",required=True);p.add_argument("--mode",choices=["probe","full"],default="probe")
+    p.add_argument("--lesson",default="");p.add_argument("--words",default="");p.add_argument("--de",required=True);p.add_argument("--sr",required=True);p.add_argument("--mode",choices=["probe","full"],default="probe")
     args=p.parse_args()
-    html=source(args.lesson);pairs=words(html)
+    if args.words.strip():
+        pairs=manual_words(args.words)
+        html=manual_html(pairs)
+    else:
+        html=source(args.lesson);pairs=words(html)
     if args.mode=="probe": pairs=pairs[:5]
     out=ROOT/"audio-output";out.mkdir(exist_ok=True);(out/"audio").mkdir(exist_ok=True)
     mapping={}
