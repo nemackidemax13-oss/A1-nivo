@@ -35,6 +35,10 @@ on:
         options:
           - probe
           - full
+      publish:
+        description: Objavi javni link (full; potvrdjujem prava koriscenja izabranih glasova)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -65,3 +69,64 @@ jobs:
           path: audio-output/
           retention-days: 7
           if-no-files-found: error
+  publish:
+    if: ${{ inputs.publish && inputs.mode == 'full' }}
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: demax-audio-publish
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: DE-MAX-Audio-${{ github.run_number }}
+          path: ${{ runner.temp }}/demax-audio
+      - name: Publish new lesson without replacing originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dest="DE-MAX-WORTTRAINER-A1/generated/run-${GITHUB_RUN_NUMBER}"
+          url="https://nemackidemax13-oss.github.io/A1-nivo/${dest}/lektion.html"
+          test -s "$RUNNER_TEMP/demax-audio/lektion.html"
+          test -d "$RUNNER_TEMP/demax-audio/audio"
+          mkdir -p "$dest"
+          cp -a "$RUNNER_TEMP/demax-audio/." "$dest/"
+          git config user.name "DE-MAX Audio Generator"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$dest"
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish DE-MAX audio lesson run ${GITHUB_RUN_NUMBER}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          {
+            echo '## DE-MAX — link za aplikaciju'
+            echo
+            echo "[Otvori lekciju sa zvukom]($url)"
+            echo
+            echo "$url"
+            echo
+            echo "Fajlovi su sacuvani u repozitorijumu. Link radi nakon uspesnog Pages builda."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null; then
+            echo "GitHub Pages build requested." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Pages build nije automatski pokrenut. Pokreni Pages build ili napravi obican commit na main grani."
+            echo "Pages build nije potvrdjen. Potrebno je pokrenuti objavu preko Pages ili obicnog commita." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          for i in $(seq 1 18); do
+            if curl -fsS --max-time 10 "$url?run=$GITHUB_RUN_ID" -o /dev/null; then
+              echo "Javni link je dostupan." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Javni link jos nije potvrdjen. Proveri status Pages objave." >> "$GITHUB_STEP_SUMMARY"
