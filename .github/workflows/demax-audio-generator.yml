@@ -1,0 +1,67 @@
+name: DE-MAX Audio Generator
+on:
+  workflow_dispatch:
+    inputs:
+      lesson:
+        description: Direktan link De-Max HTML lekcije
+        required: true
+        default: https://nemackidemax13-oss.github.io/A1-nivo/DE-MAX-WORTTRAINER-A1/lektion-1-pearl-white.html
+      de:
+        description: Nemacki Piper glas
+        type: choice
+        default: de_DE-eva_k-x_low
+        options:
+          - de_DE-eva_k-x_low
+          - de_DE-karlsson-low
+          - de_DE-kerstin-low
+          - de_DE-mls-medium
+          - de_DE-pavoque-low
+          - de_DE-ramona-low
+          - de_DE-thorsten-low
+          - de_DE-thorsten-medium
+          - de_DE-thorsten-high
+          - de_DE-thorsten_emotional-medium
+      sr:
+        description: Srpski Piper glas
+        type: choice
+        default: "sr_RS-serbski_institut-medium:0"
+        options:
+          - "sr_RS-serbski_institut-medium:0"
+          - "sr_RS-serbski_institut-medium:1"
+      mode:
+        description: Probe (5 parova) ili full (cela lekcija)
+        type: choice
+        default: probe
+        options:
+          - probe
+          - full
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Piper and FFmpeg
+        run: |
+          python -m pip install "piper-tts>=1.9,<2"
+          sudo apt-get update -q
+          sudo apt-get install -y ffmpeg
+      - name: Generate selected voices
+        env:
+          LESSON: ${{ inputs.lesson }}
+          DE_VOICE: ${{ inputs.de }}
+          SR_VOICE: ${{ inputs.sr }}
+          MODE: ${{ inputs.mode }}
+        run: python DE-MAX-WORTTRAINER-A1/audio-generator/generate.py --lesson "$LESSON" --de "$DE_VOICE" --sr "$SR_VOICE" --mode "$MODE"
+      - name: Save trial package
+        uses: actions/upload-artifact@v4
+        with:
+          name: DE-MAX-Audio-${{ github.run_number }}
+          path: audio-output/
+          retention-days: 7
+          if-no-files-found: error
