@@ -1,0 +1,181 @@
+name: DE-MAX ElevenLabs Generator
+on:
+  workflow_dispatch:
+    inputs:
+      lesson:
+        description: GitHub Pages link lekcije (ako reci ostanu prazne)
+        type: string
+        required: false
+        default: https://nemackidemax13-oss.github.io/A1-nivo/DE-MAX-WORTTRAINER-A1/lektion-1-pearl-white.html
+      reci:
+        description: 'Ili unesi reci: der Name | Ime; lernen | Uciti'
+        type: string
+        required: false
+      title:
+        description: Naziv lekcije (npr. Lektion 1 A1)
+        type: string
+        required: false
+        default: Lektion 1 A1
+      de:
+        description: Voice ID nemackog glasa (ili repo variable ELEVENLABS_DE_VOICE_ID)
+        type: string
+        required: false
+      sr:
+        description: Voice ID srpskog glasa (ili repo variable ELEVENLABS_SR_VOICE_ID)
+        type: string
+        required: false
+      model:
+        description: ElevenLabs model
+        type: choice
+        default: eleven_v4
+        options:
+          - eleven_v4
+          - eleven_v3
+      mode:
+        description: estimate bez troska / probe 5 parova / full sve reci
+        type: choice
+        default: estimate
+        options:
+          - estimate
+          - probe
+          - full
+      max_chars:
+        description: Maksimalan broj novih znakova za generisanje
+        type: number
+        default: 20000
+      publish:
+        description: Objavi javni link (full; placeni plan i prava koriscenja glasova)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: demax-elevenlabs-generator
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate generator
+        run: python -m py_compile DE-MAX-WORTTRAINER-A1/audio-generator/elevenlabs_generate.py
+      - name: Generate selected voices
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          LESSON: ${{ inputs.lesson }}
+          WORD_PAIRS: ${{ inputs.reci }}
+          TITLE: ${{ inputs.title }}
+          DE_VOICE: ${{ inputs.de || vars.ELEVENLABS_DE_VOICE_ID }}
+          SR_VOICE: ${{ inputs.sr || vars.ELEVENLABS_SR_VOICE_ID }}
+          MODEL: ${{ inputs.model }}
+          MODE: ${{ inputs.mode }}
+          MAX_CHARS: ${{ inputs.max_chars }}
+        run: python DE-MAX-WORTTRAINER-A1/audio-generator/elevenlabs_generate.py --lesson "$LESSON" --words "$WORD_PAIRS" --title "$TITLE" --de "$DE_VOICE" --sr "$SR_VOICE" --model "$MODEL" --mode "$MODE" --max-chars "$MAX_CHARS"
+      - name: Save MP3 and player package
+        if: ${{ success() && inputs.mode != 'estimate' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: DE-MAX-ElevenLabs-${{ github.run_number }}
+          path: eleven-output/
+          retention-days: 14
+          if-no-files-found: error
+  publish:
+        description: Objavi javni link (full; potvrdjujem prava koriscenja izabranih glasova)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Piper and FFmpeg
+        run: |
+          python -m pip install "piper-tts>=1.9,<2"
+          sudo apt-get update -q
+          sudo apt-get install -y ffmpeg
+      - name: Generate selected voices
+        env:
+          LESSON: ${{ inputs.lesson }}
+          WORD_PAIRS: ${{ inputs.reci }}
+          DE_VOICE: ${{ inputs.de }}
+          SR_VOICE: ${{ inputs.sr }}
+          MODE: ${{ inputs.mode }}
+        run: python DE-MAX-WORTTRAINER-A1/audio-generator/generate.py --lesson "$LESSON" --words "$WORD_PAIRS" --de "$DE_VOICE" --sr "$SR_VOICE" --mode "$MODE"
+      - name: Save trial package
+        uses: actions/upload-artifact@v4
+        with:
+          name: DE-MAX-ElevenLabs-${{ github.run_number }}
+          path: audio-output/
+          retention-days: 7
+          if-no-files-found: error
+  publish:
+    if: ${{ inputs.publish && inputs.mode == 'full' }}
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: demax-elevenlabs-publish
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: DE-MAX-ElevenLabs-${{ github.run_number }}
+          path: ${{ runner.temp }}/demax-elevenlabs
+      - name: Publish new lesson without replacing originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dest="DE-MAX-WORTTRAINER-A1/generated-elevenlabs/run-${GITHUB_RUN_NUMBER}"
+          url="https://nemackidemax13-oss.github.io/A1-nivo/${dest}/lektion.html"
+          test -s "$RUNNER_TEMP/demax-elevenlabs/lektion.html"
+          test -d "$RUNNER_TEMP/demax-elevenlabs/audio"
+          mkdir -p "$dest"
+          cp -a "$RUNNER_TEMP/demax-elevenlabs/." "$dest/"
+          git config user.name "DE-MAX Audio Generator"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$dest"
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish DE-MAX ElevenLabs lesson run ${GITHUB_RUN_NUMBER}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          {
+            echo '## DE-MAX — link za aplikaciju'
+            echo
+            echo "[Otvori lekciju sa zvukom]($url)"
+            echo
+            echo "$url"
+            echo
+            echo "Fajlovi su sacuvani u repozitorijumu. Link radi nakon uspesnog Pages builda."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null; then
+            echo "GitHub Pages build requested." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Pages build nije automatski pokrenut. Pokreni Pages build ili napravi obican commit na main grani."
+            echo "Pages build nije potvrdjen. Potrebno je pokrenuti objavu preko Pages ili obicnog commita." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          for i in $(seq 1 18); do
+            if curl -fsS --max-time 10 "$url?run=$GITHUB_RUN_ID" -o /dev/null; then
+              echo "Javni link je dostupan." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Javni link jos nije potvrdjen. Proveri status Pages objave." >> "$GITHUB_STEP_SUMMARY"
