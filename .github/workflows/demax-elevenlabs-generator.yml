@@ -3,19 +3,19 @@ on:
   workflow_dispatch:
     inputs:
       lesson:
-        description: GitHub Pages link lekcije (ako reci ostanu prazne)
+        description: Postojeci link A1 lekcije (reci ostavi prazno)
         type: string
         required: false
-        default: https://nemackidemax13-oss.github.io/A1-nivo/DE-MAX-WORTTRAINER-A1/lektion-1-pearl-white.html
+        default: https://nemackidemax13-oss.github.io/A1-nivo/DE-MAX-WORTTRAINER-A1/generated-elevenlabs/run-2/lektion.html?v=14
       reci:
         description: 'Ili unesi reci: der Name | Ime; lernen | Uciti'
         type: string
         required: false
       title:
-        description: Naziv lekcije (npr. Lektion 1 A1)
+        description: Naziv samo za novu lekciju iz polja reci
         type: string
         required: false
-        default: Lektion 1 A1
+        default: Lekcija 1 A1
       de:
         description: Voice ID nemackog glasa (ili repo variable ELEVENLABS_DE_VOICE_ID)
         type: string
@@ -34,19 +34,20 @@ on:
           - eleven_v4
           - eleven_v3
       mode:
-        description: estimate bez troska / probe 5 parova / full sve reci
+        description: estimate procena / sync bez troska / probe 5 parova / full nedostajuci
         type: choice
         default: estimate
         options:
           - estimate
           - probe
           - full
+          - sync
       max_chars:
         description: Maksimalan broj novih znakova za generisanje
         type: number
         default: 20000
       publish:
-        description: Objavi javni link (full; placeni plan i prava koriscenja glasova)
+        description: Objavi na postojecim linkovima (full ili sync; prava koriscenja glasova)
         type: boolean
         default: false
 permissions:
@@ -64,7 +65,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Validate generator
-        run: python -m py_compile DE-MAX-WORTTRAINER-A1/audio-generator/elevenlabs_generate.py
+        run: python -m py_compile DE-MAX-WORTTRAINER-A1/audio-generator/elevenlabs_generate.py DE-MAX-WORTTRAINER-A1/audio-generator/stable_audio.py
       - name: Generate selected voices
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -86,7 +87,7 @@ jobs:
           retention-days: 14
           if-no-files-found: error
   publish:
-    if: ${{ inputs.publish && inputs.mode == 'full' }}
+    if: ${{ inputs.publish && (inputs.mode == 'full' || inputs.mode == 'sync') }}
     needs: generate
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -104,22 +105,33 @@ jobs:
         with:
           name: DE-MAX-ElevenLabs-${{ github.run_number }}
           path: ${{ runner.temp }}/demax-elevenlabs
-      - name: Publish new lesson without replacing originals
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Publish audio without replacing current lesson design
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          dest="DE-MAX-WORTTRAINER-A1/generated-elevenlabs/run-${GITHUB_RUN_NUMBER}"
-          url="https://nemackidemax13-oss.github.io/A1-nivo/${dest}/lektion.html"
-          test -s "$RUNNER_TEMP/demax-elevenlabs/lektion.html"
-          test -d "$RUNNER_TEMP/demax-elevenlabs/audio"
-          mkdir -p "$dest"
-          cp -a "$RUNNER_TEMP/demax-elevenlabs/." "$dest/"
+          package="$RUNNER_TEMP/demax-elevenlabs"
+          if [[ -f "$package/stable-audio.json" ]]; then
+            dest="DE-MAX-WORTTRAINER-A1/generated-elevenlabs/run-2"
+            python DE-MAX-WORTTRAINER-A1/audio-generator/stable_audio.py --publish "$package"
+            target=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["target"])' "$package/stable-audio.json")
+            url="https://nemackidemax13-oss.github.io/A1-nivo/${dest}/${target}"
+          else
+            dest="DE-MAX-WORTTRAINER-A1/generated-elevenlabs/run-${GITHUB_RUN_NUMBER}"
+            url="https://nemackidemax13-oss.github.io/A1-nivo/${dest}/lektion.html"
+            test -s "$package/lektion.html"
+            test -d "$package/audio"
+            mkdir -p "$dest"
+            cp -a "$package/." "$dest/"
+          fi
           git config user.name "DE-MAX Audio Generator"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "$dest"
           if ! git diff --cached --quiet; then
-            git commit -m "Publish DE-MAX ElevenLabs lesson run ${GITHUB_RUN_NUMBER}"
+            git commit -m "Update DE-MAX ElevenLabs audio run ${GITHUB_RUN_NUMBER}"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
