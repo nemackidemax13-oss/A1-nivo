@@ -448,7 +448,7 @@ let voiceToken=0;function stop(){if(recordedAudio)recordedAudio.pause();voiceTok
 const GENERATED_AUDIO={"de":{},"sr":{}};
 let recordedAudio=null,pronunciationStarted=false,gestureRetryUsed=false;
 function applySpeed(replay){if(recordedAudio){recordedAudio.playbackRate=pronunciationRate;recordedAudio.preservesPitch=true}if(replay&&auto&&!busy&&!turning&&deck[index]&&!$('stage').hidden){const lang=revealed?'sr':'de',word=deck[index][revealed?1:0];if(Object.hasOwn(GENERATED_AUDIO[lang]||{},word)){gestureRetryUsed=true;speak(word,lang)}}}
-const speedKey='demax-a1-pronunciation-speed';let pronunciationRate=1;try{pronunciationRate=['0.65','0.8'].includes(localStorage.getItem(speedKey)) ? .8 : 1}catch{}function paintSpeed(){document.getElementById('speedSlow').setAttribute('aria-pressed',String(pronunciationRate===.8));document.getElementById('speedNormal').setAttribute('aria-pressed',String(pronunciationRate===1))}function changeSpeed(rate){pronunciationRate=rate;try{localStorage.setItem(speedKey,String(rate))}catch{}paintSpeed();applySpeed(true)}document.getElementById('speedSlow').onclick=()=>changeSpeed(.8);document.getElementById('speedNormal').onclick=()=>changeSpeed(1);window.addEventListener('storage',e=>{if(e.key===speedKey){pronunciationRate=['0.65','0.8'].includes(e.newValue) ? .8 : 1;paintSpeed();applySpeed(false)}});paintSpeed();
+let pronunciationRate=1;function paintSpeed(){document.getElementById('speedSlow').setAttribute('aria-pressed',String(pronunciationRate===.8));document.getElementById('speedNormal').setAttribute('aria-pressed',String(pronunciationRate===1))}function changeSpeed(rate){pronunciationRate=rate;paintSpeed();applySpeed(true)}document.getElementById('speedSlow').onclick=()=>changeSpeed(.8);document.getElementById('speedNormal').onclick=()=>changeSpeed(1);paintSpeed();
 
 function speak(word,lang){
 if(!word)return;
@@ -509,7 +509,7 @@ const studyKey='demax-worttrainer-v17-nature-v1:'+location.pathname;
 const voiceKey='demax-voice-settings-v17';
 let voicePrefs={de:'',sr:'',rate:.9,auto:true};
 try{const v=JSON.parse(localStorage.getItem(voiceKey)||'null');if(v&&typeof v==='object'){voicePrefs={...voicePrefs,...v};if(![.8,.9,1].includes(Number(voicePrefs.rate)))voicePrefs.rate=.9;voicePrefs.rate=Number(voicePrefs.rate);}}catch{}
-auto=voicePrefs.auto!==false;
+auto=true;voicePrefs.auto=true;
 function preferredVoice(voices,lang){const names=lang==='de'?/katja|seraphina|amala|google.*deutsch|anna|petra|helena|female/i:/sophie|female/i;return voices.find(v=>/natural|neural|premium|enhanced|chirp|dragon/i.test(v.name)&&names.test(v.name))||voices.find(v=>names.test(v.name))||voices.find(v=>v.lang.toLowerCase()===(lang==='de'?'de-de':'sr-rs'))||voices[0]}
 function fillVoiceList(lang){const sel=$(lang==='de'?'voiceDe':'voiceSr');const voices=(window.speechSynthesis?.getVoices()||[]).filter(v=>v.lang.toLowerCase().startsWith(lang));sel.replaceChildren();const opt=document.createElement('option');opt.value='';opt.textContent=voices.length?'Automatski – preporučeni glas':'Nema dostupnih glasova';sel.append(opt);voices.sort((a,b)=>Number(/natural|neural|premium|enhanced|chirp|dragon/i.test(b.name))-Number(/natural|neural|premium|enhanced|chirp|dragon/i.test(a.name))).forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;const male=/\b(conrad|florian|klaus|killian|stefan|markus|martin|hans|yannick|daniel|male)\b/i.test(v.name)&&!/female/i.test(v.name);o.textContent=v.name+' ('+v.lang+')'+(male?' · muški':'');sel.append(o)});sel.value=voices.some(v=>v.voiceURI===voicePrefs[lang])?voicePrefs[lang]:'';$(lang==='de'?'testDe':'testSr').disabled=!voices.length;$(lang==='de'?'voiceDeInfo':'voiceSrInfo').textContent=voices.length?'Dostupno glasova: '+voices.length:'Ovaj pregledač trenutno ne nudi glas za ovaj jezik.'}
 function fillVoices(){fillVoiceList('de');fillVoiceList('sr')}
@@ -517,10 +517,10 @@ function saveVoice(){try{localStorage.setItem(voiceKey,JSON.stringify(voicePrefs
 function saveStudy(){if(!deck.length)return;try{localStorage.setItem(studyKey,JSON.stringify({v:1,deck:deck.map(w=>WORDS.indexOf(w)),index,known:[...known].map(w=>WORDS.indexOf(w)),missed:[...missed].map(w=>WORDS.indexOf(w)),elapsed:elapsed+(activeSince===null?0:performance.now()-activeSince),finishedMs}))}catch{}}
 function restoreStudy(){try{const s=JSON.parse(localStorage.getItem(studyKey)||'null');if(!s||s.v!==1||!Array.isArray(s.deck)||!s.deck.length||!Array.isArray(s.known)||!Array.isArray(s.missed)||!Number.isInteger(s.index)||s.index<0||s.index>s.deck.length)return false;const valid=a=>a.every(x=>Number.isInteger(x)&&x>=0&&x<WORDS.length);if(!valid(s.deck)||!valid(s.known)||!valid(s.missed))return false;deck=s.deck.map(i=>WORDS[i]);index=s.index;known=new Set(s.known.map(i=>WORDS[i]));missed=new Set(s.missed.map(i=>WORDS[i]));elapsed=0;activeSince=null;finishedMs=typeof s.finishedMs==='number'&&Number.isFinite(s.finishedMs)&&s.finishedMs>=0?s.finishedMs:null;busy=false;render(true);clockResume();return true}catch{return false}}
 function showFinish(restoring=false){const pct=Math.round(known.size/WORDS.length*100);$('finishPercent').textContent=pct+'%';$('finishRing').style.setProperty('--pct',pct+'%');$('finishKnown').textContent=known.size;$('finishMissed').textContent=missed.size;const ms=restoring?finishedMs:elapsed;$('finishTimeLabel').textContent=restoring?'Vreme poslednjeg učenja':'Vreme učenja';$('finishTime').textContent=ms===null?'—':formatLearningTime(ms);const seconds=Math.floor((ms??0)/1000);$('finishTimeDetail').textContent=ms===null?'Prethodno vreme nije zabeleženo':Math.floor(seconds/60)+' min '+seconds%60+' sek'}
-try{effectsEnabled=localStorage.getItem('demax-fx-enabled')!=='off'}catch{}
+effectsEnabled=true;
 function refreshEffects(){const b=$('voiceOpen');b.setAttribute('aria-pressed',String(effectsEnabled));b.classList.toggle('muted',!effectsEnabled);b.title=effectsEnabled?'Isključi zvučne efekte':'Uključi zvučne efekte';b.querySelector('path').setAttribute('d',effectsEnabled?'M3 10v4h4l5 4V6L7 10H3m13-2a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14':'M3 10v4h4l5 4V6L7 10H3m13-1 5 6m0-6-5 6');if(fxMaster&&fxAudio)fxMaster.gain.setValueAtTime(effectsEnabled?1:0,fxAudio.currentTime)}
 refreshEffects();
-$('voiceOpen').onclick=()=>{effectsEnabled=!effectsEnabled;try{localStorage.setItem('demax-fx-enabled',effectsEnabled?'on':'off')}catch{}refreshEffects();firstCardPronunciation()};
+$('voiceOpen').onclick=()=>{effectsEnabled=!effectsEnabled;refreshEffects();firstCardPronunciation()};
 $('voiceSettings').onclick=()=>{if(busy||turning)return;$('search').blur();dictOpened=false;$('overlay').hidden=true;stop();fillVoices();$('voiceRate').value=String(voicePrefs.rate);$('autoVoice').checked=auto;$('voicePanel').hidden=false};
 $('voiceClose').onclick=()=>{stop();sound('back');$('voicePanel').hidden=true;$('voiceOpen').focus({preventScroll:true})};
 $('voiceDe').onchange=e=>{voicePrefs.de=e.target.value;saveVoice()};
@@ -543,4 +543,5 @@ migrateKoennenStudy();
 migrateDailyBalance();
 if(!restoreStudy())start(WORDS);
 
+window.addEventListener('pageshow',e=>{if(e.persisted){pronunciationRate=1;auto=true;voicePrefs.auto=true;effectsEnabled=true;$('autoVoice').checked=true;paintSpeed();refreshEffects();applySpeed(true)}});
 </script></body></html>
