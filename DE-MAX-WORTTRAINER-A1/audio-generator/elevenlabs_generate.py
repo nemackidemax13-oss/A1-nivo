@@ -108,11 +108,16 @@ def main():
     p.add_argument("--de",default="")
     p.add_argument("--sr",default="")
     p.add_argument("--model",choices=["eleven_v4","eleven_v3"],default="eleven_v4")
-    p.add_argument("--mode",choices=["estimate","probe","full"],default="estimate")
+    p.add_argument("--mode",choices=["estimate","probe","full","sync"],default="estimate")
     p.add_argument("--max-chars",type=int,default=20000)
     a=p.parse_args()
     if not 1<=a.max_chars<=200000: raise ValueError("Limit mora biti izmedju 1 i 200000 znakova.")
-    pairs=manual_words(a.words) if a.words.strip() else words(source(a.lesson))
+    if not a.words.strip():
+        from stable_audio import generate
+        return generate(a)
+    if a.mode == "sync":
+        raise ValueError("Sync koristi postojeci link lekcije; polje reci ostavi prazno.")
+    pairs=manual_words(a.words)
     if a.mode=="probe": pairs=pairs[:5]
     OUT.mkdir(exist_ok=True);(OUT/"audio").mkdir(exist_ok=True)
     # Cache only ElevenLabs files previously published under our dedicated path.
