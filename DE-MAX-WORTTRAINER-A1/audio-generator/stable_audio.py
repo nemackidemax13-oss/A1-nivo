@@ -9,7 +9,7 @@ import shutil
 import sys
 from urllib.parse import urlsplit, unquote
 
-from elevenlabs_generate import ROOT, PREFIX, OUT, digest, synthesis, voice_id, words
+from elevenlabs_generate import ROOT, PREFIX, OUT, digest, synthesis, voice_id, words, spoken_text
 
 STABLE = PREFIX / "generated-elevenlabs" / "run-2"
 LESSONS = ["lektion.html"] + [f"lekcija-{i}.html" for i in range(2, 8)]
@@ -97,10 +97,13 @@ def pair_hash(pairs):
 def choose_audio(text, lang, vid, model, current, pool, cache):
     # Keep existing recordings in place. For missing audio, first reuse the exact
     # selected voice/model cache, then another already-linked recording of the same text.
+    name = digest(lang, vid, model, text) + ".mp3"
+    if spoken_text(text) != text:
+        # A legacy recording may speak the slash; only use the normalized cache.
+        return cache.get(name)
     p = valid_ref(current.get(text))
     if p:
         return p
-    name = digest(lang, vid, model, text) + ".mp3"
     return cache.get(name) or pool[lang].get(text)
 
 def summary(text):
@@ -121,9 +124,11 @@ def generate(a):
         for text in dict.fromkeys(w[col] for w in pairs):
             vid = voices[lang]
             found = choose_audio(text, lang, vid, a.model, current[lang], pool, cache)
+            if not found and a.mode == "sync":
+                found = valid_ref(current[lang].get(text)) or pool[lang].get(text)
             jobs.append((lang, text, vid, found, found.name if found else digest(lang, vid, a.model, text) + ".mp3"))
     missing = [(lang, text) for lang, text, _, found, _ in jobs if not found]
-    charge = sum(len(text) for _, text in missing)
+    charge = sum(len(spoken_text(text)) for _, text in missing)
     summary(f"## DE-MAX: {target}\nKartice: {len(pairs)} | Postojeci snimci: {len(jobs)-len(missing)} | Nedostajuci: {len(missing)} | Novi znakovi: {charge} | Model: {a.model}")
     if a.mode == "estimate":
         return
@@ -195,6 +200,9 @@ def publish(package):
         for lang, col in (("de", 0), ("sr", 1)):
             for text in dict.fromkeys(w[col] for w in pairs):
                 found = choose_audio(text, lang, voices[lang], model, old[lang], pool, cache)
+                # Keep legacy audio until its corrected replacement exists.
+                if not found and spoken_text(text) != text:
+                    found = valid_ref(old[lang].get(text)) or pool[lang].get(text)
                 ref = localize(found)
                 if ref:
                     mapping[lang][text] = ref

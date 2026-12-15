@@ -56,10 +56,15 @@ def voice_id(value):
     if not re.fullmatch(r"[A-Za-z0-9_-]{8,100}",value):
         raise ValueError("Unesi Voice ID iz ElevenLabs, ne ime glasa ili API kljuc.")
     return value
+def spoken_text(text):
+    # Keep original text in cards; speak alternatives separated by a pause.
+    return re.sub(r"\s*/\s*", ", ", text)
+
 def digest(lang,vid,model,text):
+    text=spoken_text(text)
     return hashlib.sha256(json.dumps(["demax-eleven-v1",lang,vid,model,text],ensure_ascii=False,separators=(",",":")).encode()).hexdigest()[:32]
 def synthesis(key,vid,model,lang,text,dest):
-    body={"text":text,"model_id":model,"language_code":lang}
+    body={"text":spoken_text(text),"model_id":model,"language_code":lang}
     req=urllib.request.Request("https://api.elevenlabs.io/v1/text-to-speech/"+vid+"?output_format=mp3_44100_128",data=json.dumps(body).encode(),headers={"xi-api-key":key,"Content-Type":"application/json","Accept":"audio/mpeg"},method="POST")
     try:
         with urllib.request.urlopen(req,timeout=90) as response:
@@ -133,7 +138,7 @@ def main():
             mapping[lang][text]="audio/"+name
             jobs.append((lang,vid,text,name))
     total=sum(len(t) for _,_,t,_ in jobs)
-    charge=sum(len(t) for _,_,t,n in jobs if n not in cache)
+    charge=sum(len(spoken_text(t)) for _,_,t,n in jobs if n not in cache)
     summary=f"Parovi: {len(pairs)} | Snimci: {len(jobs)} | Ukupno znakova: {total} | Novi znakovi: {charge} | Model: {a.model}"
     print(summary,flush=True)
     report=os.getenv("GITHUB_STEP_SUMMARY")
