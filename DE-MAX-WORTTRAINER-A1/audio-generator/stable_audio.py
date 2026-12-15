@@ -94,11 +94,83 @@ def existing_pool(pages):
 def pair_hash(pairs):
     return hashlib.sha256(json.dumps(pairs, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 
+def sr_cyrillic(text):
+    # Serbian Latin -> Cyrillic; only used for explicitly selected repair words.
+    table = dict(zip("abvgdđežzijklmnop rstćufhcčš".replace(" ", ""), "абвгдђежзијклмнопрстћуфхцчш"))
+    digraphs = {"lj": "љ", "nj": "њ", "dž": "џ"}
+    out = []
+    i = 0
+    while i < len(text):
+        pair = text[i:i+2]
+        if pair.lower() in digraphs:
+            char = digraphs[pair.lower()]
+            out.append(char.upper() if pair[0].isupper() else char)
+            i += 2
+            continue
+        char = text[i]
+        mapped = table.get(char.lower(), char)
+        out.append(mapped.upper() if char.isupper() else mapped)
+        i += 1
+    return spoken_text("".join(out))
+
+def generate_repair(a):
+    target_from_url(a.lesson)
+    if a.mode not in ("estimate", "full"):
+        raise ValueError("ISPRAVI koristi samo estimate ili full.")
+    pages, _, _ = read_pages()
+    html, pairs, current = pages[COMBINED]
+    requested = list(dict.fromkeys(t.strip() for t in re.split(r"[;\n]+", a.words.split(":", 1)[1]) if t.strip()))
+    if not requested or len(requested) > 100:
+        raise ValueError("Navedi 1–100 srpskih reci, odvojenih tackom-zarezom.")
+    allowed = {w[1] for w in pairs}
+    unknown = [t for t in requested if t not in allowed]
+    if unknown:
+        raise ValueError("Nepoznata rec (kopiraj tacan tekst): " + ", ".join(unknown))
+    voices = {"de": voice_id(a.de), "sr": voice_id(a.sr)}
+    cache = cache_files()
+    jobs = []
+    for text in requested:
+        spoken = sr_cyrillic(text)
+        if spoken == spoken_text(text):
+            raise ValueError("Nije moguce promeniti zapis za: " + text)
+        name = digest("sr", voices["sr"], a.model, spoken) + ".mp3"
+        jobs.append((text, spoken, name, cache.get(name)))
+    charge = sum(len(spoken) for _, spoken, _, found in jobs if not found)
+    summary(f"## DE-MAX — ciljana ispravka izgovora\nSrpskih snimaka: {len(jobs)} | Novi znakovi: {charge} | Model: {a.model}")
+    for text, spoken, _, found in jobs:
+        summary(f"{text} → {spoken} ({'cache' if found else 'novi snimak'})")
+    if a.mode == "estimate":
+        return
+    if charge > a.max_chars:
+        raise ValueError(f"Potrebno {charge} znakova, limit je {a.max_chars}. Nista nije generisano.")
+    key = os.getenv("ELEVENLABS_API_KEY", "").strip()
+    if charge and not key:
+        raise ValueError("Nedostaje ELEVENLABS_API_KEY.")
+    OUT.mkdir(exist_ok=True)
+    (OUT / "audio").mkdir(exist_ok=True)
+    mapping = {"de": {}, "sr": {}}
+    for text, spoken, name, found in jobs:
+        dest = OUT / "audio" / name
+        if found:
+            shutil.copyfile(found, dest)
+        else:
+            synthesis(key, voices["sr"], a.model, "sr", spoken, dest)
+        mapping["sr"][text] = "audio/" + name
+    (OUT / MARKER).write_text(json.dumps({"target": COMBINED, "pair_hash": pair_hash(pairs), "voices": voices, "model": a.model, "mode": "full", "repair": True, "audio": mapping}, ensure_ascii=False), encoding="utf-8")
+    import html as html_escape
+    rows = "".join("<p>"+html_escape.escape(t)+" — "+html_escape.escape(sp)+" <audio controls preload='none' src='"+mapping["sr"][t]+"'></audio></p>" for t, sp, _, _ in jobs)
+    (OUT / "slusaj.html").write_text("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><h1>Provera novog izgovora</h1>"+rows, encoding="utf-8")
+    summary("Pripremljene su samo oznacene srpske reci; nemacki snimci i ostale reci nisu generisani.")
+
 def choose_audio(text, lang, vid, model, current, pool, cache):
     # Keep existing recordings in place. For missing audio, first reuse the exact
     # selected voice/model cache, then another already-linked recording of the same text.
     name = digest(lang, vid, model, text) + ".mp3"
     if spoken_text(text) != text:
+        # Preserve an explicitly repaired Cyrillic recording if already selected.
+        p = valid_ref(current.get(text))
+        if lang == "sr" and p and p.name == digest(lang, vid, model, sr_cyrillic(text)) + ".mp3":
+            return p
         # A legacy recording may speak the slash; only use the normalized cache.
         return cache.get(name)
     p = valid_ref(current.get(text))
@@ -199,10 +271,15 @@ def publish(package):
         mapping = {"de": {}, "sr": {}}
         for lang, col in (("de", 0), ("sr", 1)):
             for text in dict.fromkeys(w[col] for w in pairs):
-                found = choose_audio(text, lang, voices[lang], model, old[lang], pool, cache)
-                # Keep legacy audio until its corrected replacement exists.
-                if not found and spoken_text(text) != text:
-                    found = valid_ref(old[lang].get(text)) or pool[lang].get(text)
+                if meta.get("repair"):
+                    # Replace only the explicit repair selection, never other recordings.
+                    selected_ref = meta["audio"][lang].get(text)
+                    found = valid_ref(selected_ref) if selected_ref else valid_ref(old[lang].get(text))
+                else:
+                    found = choose_audio(text, lang, voices[lang], model, old[lang], pool, cache)
+                    # Keep legacy audio until its corrected replacement exists.
+                    if not found and spoken_text(text) != text:
+                        found = valid_ref(old[lang].get(text)) or pool[lang].get(text)
                 ref = localize(found)
                 if ref:
                     mapping[lang][text] = ref

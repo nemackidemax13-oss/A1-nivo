@@ -117,6 +117,9 @@ def main():
     p.add_argument("--max-chars",type=int,default=20000)
     a=p.parse_args()
     if not 1<=a.max_chars<=200000: raise ValueError("Limit mora biti izmedju 1 i 200000 znakova.")
+    if a.words.strip().upper().startswith("ISPRAVI:"):
+        from stable_audio import generate_repair
+        return generate_repair(a)
     if not a.words.strip():
         from stable_audio import generate
         return generate(a)
