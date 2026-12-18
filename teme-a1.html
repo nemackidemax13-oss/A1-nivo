@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f8ff">
+<title>Reči po temama A1 · De-Max Tutin</title>
+<meta name="description" content="Vežbaj nemački kroz 100 kartica sa prevodom i primerima za bolnicu, pijacu, cvećaru, obućara i hotelsku recepciju.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231472e7'/%3E%3Cpath fill='white' d='M8 6h8q10 0 10 10T16 26H8Zm6 5v10h2q4 0 4-5t-4-5Z' fill-rule='evenodd'/%3E%3C/svg%3E">
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#142f53;background:#f4f8ff;--blue:#1167da;--border:#dce6f4;--muted:#59708c;--green:#07885c;--red:#d9344d;font-synthesis:none}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 0,#fff 0%,#f5f9ff 54%,#eaf2ff 110%)}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;text-decoration:none;user-select:none;color:inherit}
+button,input,select{font:inherit}
+button{border:0;padding:0;background:none}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1264d0;outline-offset:3px}
+.icon{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#app{--pad:clamp(14px,3.7vw,30px);--top:max(16px,env(safe-area-inset-top));--bottom:max(12px,env(safe-area-inset-bottom));width:min(100%,990px);height:100vh;height:100dvh;max-height:970px;margin:0 auto;display:flex;flex-direction:column;padding:var(--top) var(--pad) var(--bottom)}
+header,.control,.home-title,.count,.original,.action,.clock,.scores,.scores>span,.speed,.book-top,.search,.filters,.language,.listen,.flip-label{display:flex;align-items:center;justify-content:center}
+header{gap:10px;min-height:46px;flex:none}
+#brand{width:clamp(102px,15vw,132px);display:grid;gap:4px}
+#brand svg{width:100%;display:block}
+#brand span{font-size:10px;line-height:1;letter-spacing:5px;padding-left:5px;font-weight:800;color:#526884;display:flex;align-items:center;gap:7px}
+#brand span:before,#brand span:after{content:"";height:1px;background:#b2c4dc;flex:auto}
+.space{flex:1}
+.control{gap:8px;min-height:44px;border:1px solid var(--border);background:white;padding:0 16px;border-radius:15px;font-size:15px;font-weight:670;box-shadow:0 3px 7px #2e548209;transition:transform .16s}
+.control .icon{color:var(--blue);width:21px;height:21px}
+.square{width:44px;padding:0}
+.control:active,.action:active,.listen:active,.tile:active{transform:scale(.967)}
+.control[aria-pressed=false] .icon{color:#68748c}
+#home{display:flex;flex-direction:column;min-height:0;flex:auto}
+.home-title{gap:12px;justify-content:flex-start;margin:clamp(16px,4.5vh,50px) 0 clamp(15px,3.1vh,31px)}
+h1{font-size:clamp(27px,4.1vw,40px);line-height:1.13;letter-spacing:-.046em;font-weight:800}
+.level{padding:.28em .58em;font-size:clamp(13px,1.8vw,17px);font-weight:780;color:#1466cd;background:#e3efff;border-radius:10px}
+#tiles{display:grid;flex:1 1 auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(170px,1fr));gap:clamp(12px,2.3vw,22px);min-height:362px}
+[data-theme="bolnica"]{--sky:#ddecff;--glow:#bcdbff;--spark:#70acf0}
+[data-theme="pijaca"]{--sky:#daf7ec;--glow:#afead4;--spark:#59c89b}
+[data-theme="cvecara"]{--sky:#ffe6f1;--glow:#ffc8df;--spark:#f28dbb}
+[data-theme="obuca"]{--sky:#ffefd6;--glow:#ffddaa;--spark:#f5b358}
+[data-theme="recepcija"]{--sky:#efe7ff;--glow:#dac9ff;--spark:#aa86f1}
+[data-theme="sve"]{--sky:#3688f9;--glow:#145fd8;--spark:#ddecff}
+.tile{position:relative;display:flex;flex-direction:column;background:#fff;overflow:hidden;border-radius:24px;box-shadow:0 5px 12px #1c4c8109,0 10px 25px #254f7708,0 0 0 1px #1833640c;transition:box-shadow .18s,transform .18s;min-width:0}
+.vignette{min-height:0;position:relative;flex:1;display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,var(--sky) 22%,var(--glow))}
+.vignette:before{content:"";position:absolute;bottom:-65%;left:-15%;width:125%;height:105%;background:#ffffff36;border-radius:50% 50% 0 0;transform:rotate(-8deg)}
+.illustration{position:absolute;height:90%;width:93%;bottom:1%;left:3.5%;color:var(--spark);transition:transform .28s}
+.count{font-weight:750;position:absolute;top:12px;left:12px;font-size:13px;line-height:1;gap:5px;padding:6px 9px;border-radius:10px;background:#ffffffeb;color:#284b71;box-shadow:0 2px 5px #284e7510}
+.count .icon{width:16px;height:16px}
+.caption{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:clamp(12px,2.2vh,22px) clamp(14px,1.8vw,22px)}
+.caption strong,.caption small{display:block}
+.caption strong{font-weight:780;font-size:clamp(18px,2vw,23px);letter-spacing:-.035em;line-height:1.25}
+.caption small{font-size:clamp(14px,1.45vw,16px);color:var(--muted);letter-spacing:-.01em;margin-top:4px;line-height:1.28}
+.caption>.icon{color:#5481b3;stroke-width:2.4}
+.tile[data-theme=sve]{color:white;background:#1764d4}
+.tile[data-theme=sve] .vignette:before{opacity:.36}
+.tile[data-theme=sve] .caption small,.tile[data-theme=sve] .caption>.icon{color:#ebf3ff}
+.original{gap:7px;align-self:center;margin-top:clamp(9px,2vh,20px);min-height:40px;font-size:15px;color:#215ea8;font-weight:650}
+.original .icon:last-child{width:16px}
+@media(hover:hover){
+  .tile:hover{transform:translateY(-3px);box-shadow:0 14px 25px #10478d1c,0 0 0 1px #23456912}
+  .tile:hover .illustration{transform:scale(1.06)}
+  .control:hover,.listen:hover{background:#eff6ff;border-color:#afcaf1}
+  .action:hover:not(:disabled){filter:brightness(1.045)}
+  .original:hover{text-decoration:underline}
+}
+@media(max-width:720px){
+  #app{--top:max(12px,env(safe-area-inset-top));--bottom:max(8px,env(safe-area-inset-bottom));max-height:1040px}
+  header{gap:7px;min-height:42px}
+  .control{min-height:42px;font-size:14px;border-radius:14px}
+  .control:not(.square){padding:0 12px}
+  .square{width:42px}
+  .home-title{margin:clamp(12px,2.8dvh,25px) 0 clamp(12px,2.3dvh,22px);gap:9px}
+  #tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(123px,1fr));gap:clamp(10px,3.3vw,16px);min-height:401px}
+  .tile{border-radius:18px}
+  .caption{padding:clamp(9px,1.55dvh,15px) clamp(10px,3vw,17px)}
+  .caption strong{font-size:clamp(15px,4.18vw,20px)}
+  .caption small{font-size:clamp(12px,3.35vw,15px);margin-top:3px}
+  .caption>.icon{width:16px}
+  .count{top:7px;left:7px;font-size:11px;gap:3px;padding:4px 6px;border-radius:8px}
+  .count .icon{width:13px;height:13px}
+  .illustration{width:99%;left:.5%;height:84%}
+  .original{font-size:14px;margin-top:6px}
+}
+@media(max-height:680px){
+  #app{--top:max(8px,env(safe-area-inset-top));--bottom:max(4px,env(safe-area-inset-bottom))}
+  .home-title{margin:10px 0}
+  .home-title h1{font-size:24px}
+  .caption{padding-block:8px}
+  .original{min-height:34px;margin-top:4px}
+}
+@media(max-width:366px){.caption>.icon{display:none}.caption{padding-inline:9px}.caption small{font-size:11.7px}.home-title h1{font-size:23px}.control:not(.square){padding:0 9px}}
+/* Vežbanje */
+#app.studying{max-width:700px;max-height:980px;--bottom:max(16px,env(safe-area-inset-bottom))}
+#training,#practice{display:flex;flex-direction:column;flex:1;min-height:0}
+.training-title,#progress,#study-options{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.training-title{margin:clamp(14px,2.7dvh,30px) 0 clamp(9px,2dvh,22px)}
+.training-title h1{font-size:clamp(24px,3.8dvh,34px)}
+#topic-detail{color:var(--muted);font-size:clamp(13px,1.9dvh,17px);margin-top:2px}
+.clock{font-variant-numeric:tabular-nums;color:#c22d46;gap:5px;font-size:16px;font-weight:730}
+.clock .icon{width:18px}
+#progress{font-size:13px;font-weight:650;color:var(--muted);margin-bottom:clamp(10px,1.8dvh,19px)}
+#position{color:var(--blue)}
+#left{color:#05714b}
+.track{height:8px;background:#dce7f7;border-radius:8px;overflow:hidden;flex:auto}
+.track i{display:block;background:#2785f8;border-radius:inherit;height:100%;width:0;transition:width .25s ease}
+#stage{flex:1;min-height:250px;perspective:1500px}
+#faces{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.22,.64,.32,1)}
+#faces.flipped{transform:rotateY(-180deg)}
+#faces.reset{transition:none}
+.face{position:absolute;inset:0;background:white;border:1px solid #dce6f5;box-shadow:0 12px 40px #2446740d,0 3px 6px #24467405;border-radius:28px;display:flex;flex-direction:column;align-items:center;padding:clamp(12px,2.6dvh,24px) clamp(12px,4.5vw,28px);gap:clamp(6px,1.2vh,12px);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#reverse{transform:rotateY(180deg)}
+#faces.win .face{box-shadow:inset 0 0 0 3px #10bc85,0 6px 24px #10bc8530}
+#faces.loss .face{box-shadow:inset 0 0 0 3px #f55b71,0 6px 24px #f55b7129}
+.card-heading{display:flex;align-items:center;justify-content:space-between;align-self:stretch;gap:6px}
+.language{gap:7px;font-size:clamp(12px,1.65vh,15px);font-weight:690;color:#47647f}
+.flag{height:14px;width:21px;border-radius:3px;box-shadow:0 0 0 1px #0001;display:block;background:linear-gradient(#1b1f28 33.333%,#e63435 33.333% 66.666%,#ffc531 66.666%)}
+#reverse .flag{background:linear-gradient(#c6363c 33.333%,#173e84 33.333% 66.666%,#fff 66.666%)}
+.listen{width:42px;height:42px;flex:none;background:#e8f3ff;border-radius:50%;color:#146cd1;position:relative;z-index:2}
+.listen.speaking{background:#146be6;color:white;box-shadow:0 0 0 5px #e1eeff}
+.word-zone{width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(5px,1vh,14px);min-height:0;pointer-events:none}
+.art-mini{display:grid;place-items:center;min-height:0;flex-shrink:1;aspect-ratio:1;width:auto;height:clamp(76px,14dvh,140px);max-height:53%;background:linear-gradient(140deg,var(--sky),color-mix(in srgb,var(--sky) 20%,white));border-radius:50%;position:relative}
+.art-mini .illustration{width:150%;top:6%;left:-25%;height:89%}
+.word{font-size:clamp(36px,6dvh,62px);font-weight:800;color:#1468dc;letter-spacing:-.04em;line-height:1.15;text-align:center;max-width:100%;overflow-wrap:normal}
+.article{color:#e33351}
+.example{display:flex;align-items:center;text-align:left;align-self:stretch;gap:9px;padding:clamp(10px,2.2vh,19px) clamp(12px,2.1vw,22px);background:#f3f7fd;border-radius:17px}
+.example p{flex:1;font-size:clamp(16px,2.3dvh,21px);font-weight:550;line-height:1.36;color:#274363}
+.example .listen{width:39px;height:39px;background:#fff;border:1px solid #dfebfb}
+.example .speaking{color:#fff;background:var(--blue)}
+.flip-label{gap:8px;margin-top:2px;padding:5px 0;font-size:clamp(13px,1.8dvh,16px);font-weight:610;color:#4d6a8d}
+.flip-label:before{content:"";position:absolute;inset:0;border-radius:28px}
+.flip-label:focus-visible:before{outline:3px solid var(--blue)}
+#study-options{padding:clamp(11px,2dvh,18px) 0}
+.scores{gap:11px;font-size:16px;font-variant-numeric:tabular-nums}
+.scores>span{gap:5px;min-width:46px;padding:6px 9px;border-radius:12px}
+.good{color:#087750;background:#dbf7ea}.bad{color:#bf2c45;background:#ffebef}
+.scores .icon,.action .icon{stroke-width:2.8}
+.speed{background:#e6eef9;border-radius:13px;padding:3px}
+.speed button{font-size:14px;font-weight:670;color:#4f6580;padding:9px 13px;border-radius:10px}
+.speed button[aria-pressed=true]{background:white;color:#105fca;box-shadow:0 2px 5px #10488214}
+#grades{display:grid;grid-template-columns:1fr 1fr;gap:clamp(9px,3vw,16px)}
+.action{min-height:clamp(52px,7.5dvh,66px);gap:8px;font-size:clamp(16px,2.35dvh,20px);font-weight:750;color:white;border-radius:17px;background-color:var(--blue);transition:transform .15s,filter .2s;padding:0 5px;letter-spacing:-.02em}
+.yes{background:linear-gradient(140deg,#0cb880,#078554);box-shadow:0 6px 16px #0d996926}
+.no{background:linear-gradient(140deg,#f45263,#dc344b);box-shadow:0 6px 16px #db294123}
+.action:disabled{cursor:default;filter:saturate(.78);opacity:.76}
+#summary{background:white;border-radius:26px;border:1px solid var(--border);padding:clamp(15px,4dvh,39px) 6%;text-align:center;margin:auto 0;overflow:auto}
+#percent{display:grid;place-items:center;margin:0 auto 12px;width:clamp(80px,17dvh,150px);aspect-ratio:1;background:conic-gradient(#0ca974 var(--pct),#e5edf7 0);border-radius:50%}
+#percent strong{display:grid;place-items:center;width:84%;height:84%;background:#fff;border-radius:50%;font-size:clamp(24px,4dvh,38px);letter-spacing:-.03em}
+#results{display:flex;gap:6px;justify-content:center;margin:15px 0 9px;flex-wrap:wrap}
+#results span{padding:8px 10px;border-radius:10px;font-size:15px;font-weight:600}
+#results b{margin-left:4px}
+#duration{color:var(--muted);margin-bottom:20px}
+#summary .action{width:100%;margin-top:9px;font-size:17px;min-height:48px}
+#summary .secondary,#retry:not([hidden])+#restart{background:#edf4fd;color:#1c60a9}
+#retry{background:#08895b}
+@media(max-width:400px){.speed button{padding:9px 10px;font-size:13px}.scores{gap:5px;font-size:14px}.scores>span{padding:6px}.action{font-size:16px;gap:4px}.training-title h1{font-size:25px}}
+@media(max-width:350px){.speed button{padding:8px 6px}.scores>span{min-width:40px}.action{font-size:15px}.training-title h1{font-size:22px}#progress{font-size:12px}}
+@media(max-height:690px){
+  .training-title{margin:10px 0 8px}.training-title h1{font-size:22px}#progress{margin-bottom:9px}
+  .face{padding:10px 13px;gap:6px}.word-zone{gap:6px}.flip-label{padding:3px 0}
+  #study-options{padding:9px 0}.art-mini{height:68px}.example{padding:9px 12px}
+  #app.studying{--bottom:max(9px,env(safe-area-inset-bottom))}
+}
+@media(max-height:585px){
+  #topic-detail,.art-mini{display:none}
+  .face{gap:4px}.flip-label{font-size:12px}.example p{font-size:15px}
+  .action{min-height:45px}#stage{min-height:220px}
+}
+/* Rečnik */
+dialog{width:min(94vw,600px);padding:0;border:0;border-radius:24px;color:inherit;box-shadow:0 30px 90px #12335a33;max-height:none}
+dialog::backdrop{background:#0b234973;backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+.book-layout{height:min(80dvh,740px);display:flex;flex-direction:column;padding:18px 18px 0;gap:12px}
+.book-top,.filters{justify-content:space-between;gap:6px}
+.book-top h2{font-size:25px;letter-spacing:-.04em}
+.search{border:1px solid #d3e0f2;gap:10px;border-radius:13px;padding:0 14px;color:var(--muted);background:#f6f9ff}
+.search:focus-within{border-color:#3083eb;box-shadow:0 0 0 3px #2385ff19}
+#query{height:46px;min-width:0;width:100%;border:0;background:none;color:#193e62;font-size:16px;outline:none}
+#scope{min-width:0;max-width:54%;height:40px;padding:0 7px;background:white;border:1px solid var(--border);border-radius:11px;color:#214c7c;font-size:14px;font-weight:620}
+#match{font-size:13px;color:#58738e}
+#entries{overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.entry{padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:7px;border-bottom:1px solid #e4ebf7}
+.entry div{flex:auto;min-width:0}
+.entry strong,.entry small{display:block;line-height:1.35;font-size:16px;overflow-wrap:anywhere}
+.entry strong{color:#1263cd}.entry small{color:#415b78;font-size:15px;margin-top:3px}
+.entry .listen{border-radius:12px;width:46px;height:43px;gap:3px;font-size:11px;font-weight:750}
+.entry .listen .icon{width:16px;height:16px}
+#notice{position:fixed;z-index:10;bottom:calc(92px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-weight:550;font-size:14px;line-height:1.32;width:max-content;max-width:min(92%,510px);background:#143458;color:white;padding:12px 16px;border-radius:13px;box-shadow:0 4px 14px #11264526;pointer-events:none}
+dialog #notice{position:absolute;bottom:12px}
+@media(max-width:600px),(max-height:550px){dialog{border-radius:0;margin:0;top:var(--vtop,0);width:100%;max-width:100%;height:var(--vh,100dvh)}.book-layout{height:100%;padding:max(10px,env(safe-area-inset-top)) 12px 0;gap:8px}.filters .speed button{font-size:13px;padding-inline:9px}.filters #scope{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8.5a5 5 0 0 1 0 7m3-10a9.5 9.5 0 0 1 0 13"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9q2-.5 4 .4M15 9.4q2-.9 4-.4"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="6" y="7" width="15" height="13" rx="2.5"/><path d="M3 15V6a2 2 0 0 1 2-2h12"/></symbol>
+  <symbol id="i-yes" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-3l2 3m0-6v6h-6m6 4a8 8 0 0 1-14 3l-2-3m0 6v-6h6"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q2 0 4-3M15 8q2-2 4-2h2m-3-3 3 3-3 3"/></symbol>
+</svg>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="gold" x1="0" x2=".22" y1="0" y2="1"><stop stop-color="#ffe991"/><stop offset=".5" stop-color="#ffcb45"/><stop offset="1" stop-color="#f59a23"/></linearGradient>
+  <linearGradient id="azure" x1=".2" x2=".7" y1="0" y2="1"><stop stop-color="#44b8ff"/><stop offset="1" stop-color="#1764d6"/></linearGradient>
+  <linearGradient id="rose" x1=".2" x2=".7" y1="0" y2="1"><stop stop-color="#ff8494"/><stop offset="1" stop-color="#f33b61"/></linearGradient>
+  <linearGradient id="paper" x1=".2" x2=".6" y1="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#d5eaff"/></linearGradient>
+  <path id="twinkle" d="M0-8q.9 7.2 7 8-6.1 1.2-7 8Q-1 1.2-7 0-1-1 0-8Z"/>
+  <g id="ornament"><use href="#twinkle" transform="translate(21 45) scale(.94)"/><use href="#twinkle" transform="translate(175 24) scale(.85)"/><use href="#twinkle" transform="translate(183 80) scale(.6)"/><circle cx="36" cy="27" r="2.6"/><circle cx="161" cy="52" r="2.4"/><circle cx="24" cy="88" r="2.4"/></g>
+  <g id="window"><rect width="10" height="12" rx="2" fill="#327bc4"/><path d="M2 2h6L2 8Z" fill="#8cdaff"/></g>
+  <g id="tree"><path stroke="#3e8287" stroke-width="4" d="M0 90v14"/><path d="M-10 84q2-20 10-21t11 21C13 101-13 100-10 84Z" fill="#4fc89c"/><path d="M0 64q9-1 11 20 1 13-12 12 9-9 1-32Z" fill="#1a9c82"/></g>
+  <g id="tulip"><path d="M-13-14l8 6 5-9 5 9 8-6v12c0 19-26 19-26 0Z" fill="currentColor"/><path d="M-13-13q2 17 22 20-22 11-22-10Z" fill="#a62549" opacity=".16"/><path d="M-7-5q0 4 2 6" stroke="#fff" stroke-width="3.4" opacity=".74" stroke-linecap="round"/></g>
+</defs>
+<symbol id="pic-bolnica" viewBox="0 0 200 120">
+  <ellipse cx="100" cy="106" rx="79" ry="6" fill="#377db5" opacity=".17"/>
+  <rect x="42" y="47" width="116" height="57" rx="5" fill="#97cff4"/>
+  <rect x="39" y="43" width="122" height="8" rx="3.5" fill="url(#azure)"/>
+  <path d="M67 51h66v53H67Z" fill="#70b6ea"/>
+  <g><use href="#window" x="50" y="59"/><use href="#window" x="50" y="77"/><use href="#window" x="140" y="59"/><use href="#window" x="140" y="77"/></g>
+  <rect x="73" y="18" width="54" height="86" rx="4" fill="url(#paper)"/>
+  <rect x="69" y="14" width="62" height="8" rx="4" fill="url(#azure)"/>
+  <path d="M95 29h10v8h8v10h-8v8H95v-8h-8V37h8Z" fill="url(#rose)"/>
+  <use href="#window" x="81" y="60"/><use href="#window" x="95" y="60"/><use href="#window" x="109" y="60"/>
+  <path d="M85 81h30v23H85Z" fill="#326fb7"/><path d="M88 85h24v19H88Z" fill="#74c8fc"/><path d="M89 86h21l-21 15Z" fill="#b7ebff"/><path d="M100 83v21" stroke="#326fb7" stroke-width="2.6"/>
+  <rect x="79" y="77" width="42" height="7" rx="3.5" fill="url(#azure)"/>
+  <use href="#tree" x="38"/><use href="#tree" x="162"/><path d="M28 105h144" stroke="#3d78ad" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+<symbol id="pic-pijaca" viewBox="0 0 200 120">
+  <ellipse cx="100" cy="107" rx="74" ry="6" fill="#24684b" opacity=".14"/>
+  <path d="M51 42v56m98-56v56" stroke="#9a5838" stroke-width="7"/>
+  <rect x="48" y="37" width="104" height="16" fill="#823c26" opacity=".25"/>
+  <path d="M37 39 52 15q1-2 6-2h84q5 0 6 2l15 24v3a9 9 0 0 1-18 0 9 9 0 0 1-18 0 9 9 0 0 1-18 0 9 9 0 0 1-18 0 9 9 0 0 1-18 0 9 9 0 0 1-18 0 9 9 0 0 1-18 0Z" fill="#ff6250"/>
+  <path d="m55 39 11-26h14l-7 26v3a9 9 0 0 1-18 0Zm36 0 2-26h14l2 26v3a9 9 0 0 1-18 0Zm36 0-7-26h14l11 26v3a9 9 0 0 1-18 0Z" fill="#fff9e6"/>
+  <path d="M37 39h126v3a9 9 0 0 1-18 0 9 9 0 0 1-18 0 9 9 0 0 1-18 0 9 9 0 0 1-18 0 9 9 0 0 1-18 0 9 9 0 0 1-18 0 9 9 0 0 1-18 0Z" fill="#b22b28" opacity=".16"/>
+  <g fill="#fd584d"><circle cx="60" cy="73" r="10"/><circle cx="82" cy="73" r="10"/><circle cx="71" cy="63" r="10"/></g><path d="M71 57q-10-1-8-9 9 0 8 9 1-7 9-6-1 7-9 6Z" fill="#25965b"/>
+  <g fill="#ffac27"><circle cx="103" cy="62" r="10"/><circle cx="94" cy="73" r="10"/><circle cx="112" cy="73" r="10"/></g>
+  <path d="M135 81q-23-10-15-21 6-6 12 3-2-13 6-12 8-1 5 13 10-7 14 0 4 10-15 17Z" fill="#129a61"/><path d="M138 80q-13-10-8-15 4-4 8 2 7-11 11-3 2 4-11 16Z" fill="#72ce57"/>
+  <path d="M45 79h110v22q0 5-5 5H50q-5 0-5-5Z" fill="#e49049"/><path d="M45 95h110" stroke="#c77746" stroke-width="3"/>
+  <rect x="40" y="76" width="120" height="9" rx="3" fill="#ffbd64"/><path d="M52 85v21m96-21v21" stroke="#ffc372" stroke-width="6"/><rect x="80" y="81" width="40" height="21" rx="4" fill="#20796a"/><path d="M90 89h20m-16 6h12" stroke="#ddffef" stroke-width="2.5" stroke-linecap="round"/>
+</symbol>
+<symbol id="pic-cvecara" viewBox="0 0 200 120">
+  <ellipse cx="100" cy="108" rx="51" ry="5" fill="#ad5177" opacity=".14"/>
+  <g transform="rotate(11 100 60)">
+    <path d="m52 49 49-16 47 16-50 43Z" fill="#ed9b61"/>
+    <path d="M99 76Q54 65 48 29q26 1 32 26-7-25-1-39 19 13 16 43l10-33 6 26q10-34 32-37-3 25-20 38 15-9 35-11-13 20-42 24l-10 17Z" fill="#2aaa7d"/>
+    <path d="M97 92 70 37m30 56V25m1 65 29-54" stroke="#14775b" stroke-width="4" stroke-linecap="round"/>
+    <use href="#tulip" transform="translate(68 35) rotate(-25)" color="#ff6886"/>
+    <use href="#tulip" transform="translate(99 23) rotate(-10) scale(1.1)" color="#eb3563"/>
+    <use href="#tulip" transform="translate(129 33) rotate(23)" color="#ffb32e"/>
+    <use href="#tulip" transform="translate(92 48) rotate(-22) scale(.95)" color="#ffbd24"/>
+    <use href="#tulip" transform="translate(115 51) rotate(14) scale(.96)" color="#ff6183"/>
+    <path d="M46 47q56 9 66 37l-19 24Z" fill="#ffc78c"/><path d="M151 47q-56 8-62 39l19 21Z" fill="#fff1d7"/><path d="m92 85 59-38-40 58Z" fill="#ffdbad"/>
+    <path d="m98 86-12 21m17-21 15 18" stroke="#e13357" stroke-width="6"/>
+    <path d="M100 85c-28-24-32 9 0 0 26-25 33 10 0 0Z" fill="none" stroke="#fa4765" stroke-width="5"/><circle cx="100" cy="85" r="5" fill="#cc2753"/>
+  </g>
+</symbol>
+<symbol id="pic-obuca" viewBox="0 0 200 120">
+  <ellipse cx="100" cy="102" rx="73" ry="6" fill="#9f5d20" opacity=".16"/>
+  <g transform="rotate(-9 104 68)">
+    <path d="M39 78q-1-14 7-41 3-11 13-3 13 17 24 7l6-12q4-6 10-2l32 32c11 8 30 10 33 22l-1 7-122-3Z" fill="url(#azure)"/>
+    <path d="M44 46q15 0 22 14L55 80H38Z" fill="#184bb0"/>
+    <path d="M90 36q-7 13-20 8-7-2-12-10-5-5-9-1" stroke="#92e7ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M62 79q32-28 48-15l18 15Z" fill="#ffaf2e"/>
+    <path d="M130 58q-14 3-15 23h49q-1-13-19-16Z" fill="url(#paper)"/>
+    <path d="M101 39 90 46m19 1-11 7m19 1-10 7" stroke="white" stroke-width="5" stroke-linecap="round"/>
+    <path d="M38 77q28 2 66 6 46 3 61-4l1 10q0 7-15 8-37 4-108-4-9-1-8-7Z" fill="#fffdf7"/>
+    <path d="M38 90q100 12 126 2" stroke="#244982" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M44 84h12m5 1h6" stroke="#bfcddd" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <use href="#twinkle" transform="translate(136 31) scale(1.25)" fill="#f69724"/>
+  <use href="#twinkle" transform="translate(65 22) scale(.7)" fill="#ffb536"/>
+</symbol>
+<symbol id="pic-recepcija" viewBox="0 0 200 120">
+  <ellipse cx="100" cy="106" rx="73" ry="6" fill="#443073" opacity=".15"/>
+  <path d="M100 26v17" stroke="#b15e12" stroke-width="8"/>
+  <rect x="85" y="19" width="30" height="11" rx="5.5" fill="url(#gold)"/>
+  <path d="M47 86a53 51 0 1 1 106 0Z" fill="url(#gold)"/>
+  <path d="M106 35q46 4 47 51h-17q1-37-30-51Z" fill="#e48411" opacity=".45"/>
+  <path d="M63 71q5-17 20-22" stroke="#fff5b9" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <circle cx="94" cy="46" r="4" fill="#fff6be"/>
+  <rect x="42" y="80" width="116" height="11" rx="5.5" fill="#f2941c"/>
+  <rect x="42" y="80" width="116" height="5" rx="2.5" fill="#ffdf63"/>
+  <rect x="36" y="90" width="128" height="15" rx="6.5" fill="#413b81"/>
+  <rect x="39" y="90" width="122" height="7" rx="3.5" fill="#6356b0"/>
+  <path d="m64 20 7 10M47 37l12 5m77-22-7 10m24 7-12 5" stroke="#8b69d7" stroke-width="4.5" stroke-linecap="round"/>
+</symbol>
+<symbol id="pic-sve" viewBox="0 0 200 120">
+  <ellipse cx="100" cy="107" rx="67" ry="6" fill="#063579" opacity=".3"/>
+  <g transform="rotate(-21 98 90)"><rect x="47" y="20" width="64" height="79" rx="10" fill="#ffca42"/><path d="M56 31h20M56 39h12" stroke="#fff6bb" stroke-width="4" stroke-linecap="round"/></g>
+  <g transform="rotate(21 100 90)"><rect x="94" y="18" width="64" height="80" rx="10" fill="#ff7583"/><path d="M126 30h22m-13 8h13" stroke="#ffd4df" stroke-width="4" stroke-linecap="round"/></g>
+  <rect x="65" y="23" width="70" height="80" rx="11" fill="#b3ddff"/>
+  <rect x="65" y="18" width="70" height="80" rx="11" fill="white"/>
+  <g transform="translate(76 34) scale(2)" stroke="#1f79ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q2 0 4-3M15 8q2-2 4-2h2m-3-3 3 3-3 3"/></g>
+</symbol>
+</svg>
+<main id="app">
+  <header>
+    <div id="brand"><svg class="premium-wordmark" viewBox="-1 0 260 48" role="img" aria-label="DE-MAX"><defs><linearGradient id="blue-front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8bd8ff"/><stop offset=".38" stop-color="#32afff"/><stop offset="1" stop-color="#1478f2"/></linearGradient><linearGradient id="red-front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff8b9e"/><stop offset=".38" stop-color="#ff3758"/><stop offset="1" stop-color="#e61039"/></linearGradient></defs><g transform="translate(8 3) skewX(-7)" fill-rule="evenodd"><g class="logo-blue" fill="url(#blue-front)"><path d="M0 0H18Q38 0 38 21T18 42H0Z M10 9V33H17Q27 33 27 21T17 9Z"/><path d="M45 0H77V9H55V16H74V25H55V33H78V42H45Z"/><path d="M84 17H98V25H84Z"/></g><g class="logo-red" fill="url(#red-front)"><path d="M105 0H116L127 19L138 0H149V42H139V17L127 34L115 17V42H105Z"/><path d="M170 0H182L200 42H189L185 32H167L163 42H152Z M170 23H182L176 8Z"/><path d="M199 0H211L221 14L231 0H243L227 21L243 42H231L221 28L211 42H199L215 21Z" transform="translate(0 0) scale(.91 1) translate(20 0)"/></g></g></svg><span>TUTIN</span></div>
+    <a class="control" id="back" href="#" hidden><svg class="icon"><use href="#i-back"/></svg>Teme</a>
+    <span class="space"></span>
+    <button id="dictionary" class="control" aria-haspopup="dialog" aria-label="Otvori rečnik"><svg class="icon"><use href="#i-book"/></svg>Rečnik</button>
+    <button id="sound" class="control square" aria-label="Isključi zvuk" aria-pressed="true"><svg class="icon"><use href="#i-sound"/></svg></button>
+  </header>
+  <section id="home" aria-labelledby="main-title">
+    <div class="home-title"><h1 id="main-title">Reči po temama</h1><span class="level">A1</span></div>
+    <nav id="tiles" aria-label="Izaberi temu"></nav>
+    <a class="original" href="DE-MAX-WORTTRAINER-A1/generated-elevenlabs/run-2/lekcija-8.html?v=23"><svg class="icon"><use href="#i-book"/></svg>Sve reči A1 <svg class="icon"><use href="#i-chevron"/></svg></a>
+  </section>
+  <section id="training" hidden aria-labelledby="topic-title">
+    <div class="training-title">
+      <div><h1 id="topic-title"></h1><div id="topic-detail" lang="de"></div></div>
+      <div class="clock" aria-label="Vreme učenja"><svg class="icon"><use href="#i-clock"/></svg><span id="clock">00:00</span></div>
+    </div>
+    <div id="practice">
+      <div id="progress"><span id="position"></span><div class="track" role="progressbar" aria-label="Završene kartice" aria-valuemin="0"><i></i></div><span id="left"></span></div>
+      <div id="stage">
+        <div id="faces">
+          <article class="face" id="front"></article>
+          <article class="face" id="reverse" inert></article>
+        </div>
+      </div>
+      <div id="study-options">
+        <div class="scores" aria-label="Rezultat"><span class="good" title="Znam"><svg class="icon"><use href="#i-yes"/></svg><b id="good">0</b></span><span class="bad" title="Za ponavljanje"><svg class="icon"><use href="#i-no"/></svg><b id="bad">0</b></span></div>
+        <div class="speed" role="group" aria-label="Brzina izgovora"></div>
+      </div>
+      <div id="grades">
+        <button class="action yes" id="yes" disabled><svg class="icon"><use href="#i-yes"/></svg>Znam reč</button>
+        <button class="action no" id="no" disabled><svg class="icon"><use href="#i-no"/></svg>Ne znam reč</button>
+      </div>
+    </div>
+    <section id="summary" hidden aria-labelledby="outcome">
+      <div id="percent"><strong></strong></div>
+      <h2 id="outcome" tabindex="-1"></h2>
+      <div id="results"><span class="good">Znam <b></b></span><span class="bad">Za ponavljanje <b></b></span></div>
+      <p id="duration"></p>
+      <button class="action" id="retry"></button>
+      <button class="action" id="restart">Vežbaj ponovo</button>
+      <a class="action secondary" href="#">Izaberi drugu temu</a>
+    </section>
+  </section>
+</main>
+<dialog id="book" aria-labelledby="book-title">
+  <div class="book-layout">
+    <div class="book-top"><h2 id="book-title">Rečnik</h2>
+      <button id="close" class="control square" aria-label="Zatvori rečnik"><svg class="icon"><use href="#i-no"/></svg></button></div>
+    <label class="search"><svg class="icon"><use href="#i-search"/></svg>
+      <input id="query" type="search" aria-label="Pretraži reči" placeholder="Nemački ili srpski…" autocomplete="off" enterkeyhint="search" autofocus>
+    </label>
+    <div class="filters"><select id="scope" aria-label="Izaberi temu za pretragu"></select><div class="speed" role="group" aria-label="Brzina izgovora"></div></div>
+    <div id="match" aria-live="polite"></div>
+    <div id="entries"></div>
+  </div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<noscript>Uključi JavaScript da bi kartice radile.</noscript>
+<script>
+'use strict';
+const themes = [{"id": "bolnica", "sr": "U bolnici", "de": "Im Krankenhaus", "words": [["das Krankenhaus", "bolnica", "Wo ist das Krankenhaus?", "Gde je bolnica?"],
+  ["der Arzt", "lekar", "Der Arzt kommt gleich.", "Lekar uskoro dolazi."],
+  ["die Ärztin", "lekarka", "Die Ärztin ist im Zimmer.", "Lekarka je u sobi."],
+  ["die Krankenschwester", "medicinska sestra", "Ich rufe die Krankenschwester.", "Pozvaću medicinsku sestru."],
+  ["der Krankenpfleger", "medicinski tehničar", "Der Krankenpfleger hilft mir.", "Medicinski tehničar mi pomaže."],
+  ["der Patient", "pacijent", "Der Patient schläft.", "Pacijent spava."],
+  ["die Patientin", "pacijentkinja", "Die Patientin wartet hier.", "Pacijentkinja čeka ovde."],
+  ["die Notaufnahme", "hitni prijem", "Wo ist die Notaufnahme?", "Gde je hitni prijem?"],
+  ["die Station", "odeljenje", "Meine Mutter liegt auf Station drei.", "Moja majka je na odeljenju broj tri."],
+  ["das Bett", "krevet", "Das Bett steht am Fenster.", "Krevet je pored prozora."],
+  ["die Untersuchung", "pregled", "Wann ist die Untersuchung?", "Kada je pregled?"],
+  ["die Schmerzen", "bolovi", "Wo haben Sie Schmerzen?", "Gde vas boli?"],
+  ["das Fieber", "povišena temperatura", "Mein Kind hat Fieber.", "Moje dete ima povišenu temperaturu."],
+  ["die Tablette", "tableta", "Ich brauche Wasser für die Tablette.", "Treba mi voda za tabletu."],
+  ["das Medikament", "lek", "Wie heißt das Medikament?", "Kako se zove lek?"],
+  ["die Spritze", "injekcija", "Ich bekomme eine Spritze.", "Primam injekciju."],
+  ["krank", "bolestan", "Mein Bruder ist krank.", "Moj brat je bolestan."],
+  ["warten", "čekati", "Muss ich lange warten?", "Moram li dugo da čekam?"],
+  ["wehtun", "boleti", "Mein Bauch tut weh.", "Boli me stomak."],
+  ["besuchen", "posetiti", "Darf ich meinen Vater besuchen?", "Mogu li da posetim oca?"]]}, {"id": "pijaca", "sr": "Na pijaci", "de": "Auf dem Markt", "words": [["der Markt", "pijaca", "Wann öffnet der Markt?", "Kada se otvara pijaca?"],
+  ["der Stand", "tezga", "An diesem Stand gibt es Obst.", "Na ovoj tezgi ima voća."],
+  ["der Verkäufer", "prodavac", "Der Verkäufer wiegt die Äpfel.", "Prodavac meri jabuke."],
+  ["die Verkäuferin", "prodavačica", "Die Verkäuferin gibt mir eine Tüte.", "Prodavačica mi daje kesu."],
+  ["das Obst", "voće", "Das Obst ist frisch.", "Voće je sveže."],
+  ["das Gemüse", "povrće", "Ich kaufe hier Gemüse.", "Ovde kupujem povrće."],
+  ["der Apfel", "jabuka", "Was kostet ein Kilo Äpfel?", "Koliko košta kilogram jabuka?"],
+  ["die Birne", "kruška", "Sind die Birnen weich?", "Da li su kruške mekane?"],
+  ["die Erdbeere", "jagoda", "Ich möchte eine Schale Erdbeeren.", "Želim jednu posudicu jagoda."],
+  ["die Tomate", "paradajz", "Ein halbes Kilo Tomaten, bitte.", "Pola kilograma paradajza, molim."],
+  ["die Gurke", "krastavac", "Ich nehme zwei Gurken.", "Uzeću dva krastavca."],
+  ["die Kartoffel", "krompir", "Haben Sie noch Kartoffeln?", "Imate li još krompira?"],
+  ["die Zwiebel", "luk", "Ich brauche drei Zwiebeln.", "Trebaju mi tri glavice luka."],
+  ["die Karotte", "šargarepa", "Die Karotten sind süß.", "Šargarepe su slatke."],
+  ["das Kilo", "kilo", "Zwei Kilo Äpfel, bitte.", "Dva kilograma jabuka, molim."],
+  ["die Tüte", "kesa", "Brauchen Sie eine Tüte?", "Treba li vam kesa?"],
+  ["der Preis", "cena", "Ist das der Preis pro Kilo?", "Da li je to cena po kilogramu?"],
+  ["frisch", "svež", "Ist der Salat frisch?", "Da li je salata sveža?"],
+  ["kosten", "koštati", "Wie viel kosten die Kirschen?", "Koliko koštaju trešnje?"],
+  ["bezahlen", "platiti", "Kann ich hier mit Karte bezahlen?", "Mogu li ovde da platim karticom?"]]}, {"id": "cvecara", "sr": "U cvećari", "de": "Im Blumenladen", "words": [["der Blumenladen", "cvećara", "Der Blumenladen ist noch offen.", "Cvećara je još otvorena."],
+  ["die Blume", "cvet", "Welche Blumen mögen Sie?", "Koje cveće volite?"],
+  ["die Rose", "ruža", "Ich nehme fünf rote Rosen.", "Uzeću pet crvenih ruža."],
+  ["die Tulpe", "lala", "Haben Sie gelbe Tulpen?", "Imate li žute lale?"],
+  ["die Sonnenblume", "suncokret", "Die Sonnenblume ist sehr groß.", "Suncokret je veoma veliki."],
+  ["die Orchidee", "orhideja", "Wie oft braucht die Orchidee Wasser?", "Koliko često orhideji treba voda?"],
+  ["der Strauß", "buket", "Ich möchte einen kleinen Strauß.", "Želim mali buket."],
+  ["die Pflanze", "biljka", "Diese Pflanze braucht viel Licht.", "Ovoj biljci treba mnogo svetlosti."],
+  ["der Blumentopf", "saksija", "Haben Sie einen weißen Blumentopf?", "Imate li belu saksiju?"],
+  ["die Vase", "vaza", "Die Blumen stehen in der Vase.", "Cveće je u vazi."],
+  ["das Blatt", "list", "Dieses Blatt ist gelb.", "Ovaj list je žut."],
+  ["die Farbe", "boja", "Welche Farbe möchten Sie?", "Koju boju želite?"],
+  ["rot", "crvena", "Die Rose ist rot.", "Ruža je crvena."],
+  ["rosa", "roze", "Die Tulpen sind rosa.", "Lale su roze."],
+  ["der Geburtstag", "rođendan", "Meine Mutter hat heute Geburtstag.", "Mojoj majci je danas rođendan."],
+  ["das Geschenk", "poklon", "Das ist ein Geschenk für meine Frau.", "Ovo je poklon za moju suprugu."],
+  ["die Karte", "čestitka", "Was schreibe ich auf die Karte?", "Šta da napišem na čestitki?"],
+  ["gießen", "zalivati", "Wie oft soll ich die Blumen gießen?", "Koliko često da zalivam cveće?"],
+  ["einpacken", "upakovati", "Können Sie den Strauß bitte einpacken?", "Možete li da upakujete buket?"],
+  ["liefern", "dostaviti", "Liefern Sie auch nach Hause?", "Da li dostavljate i na kućnu adresu?"]]}, {"id": "obuca", "sr": "Kod obućara", "de": "Beim Schuster", "words": [["der Schuster", "obućar", "Der Schuster repariert meine Schuhe.", "Obućar popravlja moje cipele."],
+  ["der Schuh", "cipela", "Der linke Schuh drückt.", "Leva cipela me steže."],
+  ["der Stiefel", "čizma", "Ich trage im Winter Stiefel.", "Zimi nosim čizme."],
+  ["der Turnschuh", "patika", "Ich brauche neue Turnschuhe.", "Trebaju mi nove patike."],
+  ["die Sandale", "sandala", "Haben Sie diese Sandalen in Schwarz?", "Imate li ove sandale u crnoj boji?"],
+  ["das Paar", "par", "Ich kaufe ein Paar Schuhe.", "Kupujem par cipela."],
+  ["der Fuß", "stopalo", "Mein rechter Fuß tut weh.", "Boli me desno stopalo."],
+  ["die Schuhgröße", "broj obuće", "Welche Schuhgröße haben Sie?", "Koji broj obuće nosite?"],
+  ["die Sohle", "đon", "Die Sohle ist kaputt.", "Đon je oštećen."],
+  ["der Absatz", "potpetica", "Der Absatz ist zu hoch.", "Potpetica je previsoka."],
+  ["der Schnürsenkel", "pertla", "Der Schnürsenkel ist zu kurz.", "Pertla je prekratka."],
+  ["der Reißverschluss", "rajsferšlus", "Der Reißverschluss geht nicht mehr.", "Rajsferšlus više ne radi."],
+  ["das Leder", "koža", "Sind die Schuhe aus Leder?", "Da li su cipele od kože?"],
+  ["eng", "tesan", "Die Schuhe sind zu eng.", "Cipele su pretesne."],
+  ["bequem", "udoban", "Diese Schuhe sind sehr bequem.", "Ove cipele su veoma udobne."],
+  ["anprobieren", "probati", "Darf ich die Stiefel anprobieren?", "Mogu li da probam čizme?"],
+  ["passen", "odgovarati", "Die Schuhe passen mir.", "Cipele mi odgovaraju."],
+  ["reparieren", "popraviti", "Können Sie das reparieren?", "Možete li to da popravite?"],
+  ["kleben", "zalepiti", "Können Sie die Sohle kleben?", "Možete li da zalepite đon?"],
+  ["abholen", "preuzeti", "Wann kann ich die Schuhe abholen?", "Kada mogu da preuzmem cipele?"]]}, {"id": "recepcija", "sr": "Na recepciji", "de": "An der Rezeption", "words": [["die Rezeption", "recepcija", "Die Rezeption ist gleich links.", "Recepcija je odmah levo."],
+  ["das Hotel", "hotel", "Willkommen in unserem Hotel!", "Dobro došli u naš hotel!"],
+  ["der Gast", "gost", "Ich bin Gast in diesem Hotel.", "Gost sam u ovom hotelu."],
+  ["die Reservierung", "rezervacija", "Ich habe eine Reservierung.", "Imam rezervaciju."],
+  ["der Ausweis", "lična isprava", "Hier ist mein Ausweis.", "Evo moje lične isprave."],
+  ["das Formular", "formular", "Bitte füllen Sie das Formular aus.", "Molim vas, popunite formular."],
+  ["die Unterschrift", "potpis", "Hier fehlt noch Ihre Unterschrift.", "Ovde još nedostaje vaš potpis."],
+  ["das Zimmer", "soba", "Haben Sie noch ein Zimmer frei?", "Imate li još neku slobodnu sobu?"],
+  ["das Einzelzimmer", "jednokrevetna soba", "Ich möchte ein Einzelzimmer.", "Želim jednokrevetnu sobu."],
+  ["das Doppelzimmer", "dvokrevetna soba", "Was kostet ein Doppelzimmer?", "Koliko košta dvokrevetna soba?"],
+  ["der Schlüssel", "ključ", "Hier ist Ihr Schlüssel.", "Evo vašeg ključa."],
+  ["die Zimmernummer", "broj sobe", "Wie ist Ihre Zimmernummer?", "Koji je broj vaše sobe?"],
+  ["der Aufzug", "lift", "Wo ist der Aufzug?", "Gde je lift?"],
+  ["die Etage", "sprat", "Ihr Zimmer ist in der zweiten Etage.", "Vaša soba je na drugom spratu."],
+  ["die Nacht", "noć", "Wir bleiben zwei Nächte.", "Ostajemo dve noći."],
+  ["das Frühstück", "doručak", "Ab wann gibt es Frühstück?", "Od koliko sati je doručak?"],
+  ["das Passwort", "lozinka", "Wie lautet das Passwort fürs WLAN?", "Koja je lozinka za bežični internet?"],
+  ["das Gepäck", "prtljag", "Kann ich mein Gepäck hier lassen?", "Mogu li ovde da ostavim prtljag?"],
+  ["die Rechnung", "račun", "Die Rechnung, bitte.", "Račun, molim."],
+  ["auschecken", "odjaviti se iz hotela", "Bis wann müssen wir auschecken?", "Do kada moramo da se odjavimo iz hotela?"]]}];
+const clips = {"der Arzt":"c135d05b862c0906928d79e0c47e48b6","lekar":"2618bb318599aad319e1c7f37f3e9ea5","die Ärztin":"96f493e35dd677a392e3745b93f084d8","lekarka":"c2f069c673e3bc63e3726fc04ec47ccb","die Krankenschwester":"94c988a971f3d54991eab52dc272eecc","medicinska sestra":"6e7e332a13e5a951ba6617242a6719b8","der Krankenpfleger":"26abf3b7ea508910c17474f5ef2df5c5","medicinski tehničar":"c9e0c1a66cd68e1b361f6889e461ef67","das Bett":"fb29595119f0f7295dfdb4e7f1a5ac98","krevet":"0de5988b7f2c752edfa2108dc6fd8595","krank":"6c4fd740222012a45322b348afe22a98","bolestan":"e32662b1d6d0243a690bee248de2b367","der Verkäufer":"217888166406ac00585d904ad53a0e10","prodavac":"439088bbec23789156fa4d1c1f7c0e73","die Verkäuferin":"ea38bdec8259acf8ba743306695f40f2","prodavačica":"c4443b8d4c8d1d1206737c0be93d277f","das Obst":"55c8dbb145322c49f9d799fea9ac88a8","voće":"9675ee86724d54fd8d90bf3b9f240a13","das Gemüse":"7b1cedb0ff62c2b1524a4c367cac0236","povrće":"a30b8c3df498993e2ac802d12b536746","der Apfel":"b8b4232d8b4683a4839ea6a82c06e14c","jabuka":"5aef7bacdcf6aff3b0d39e7505123e4d","die Birne":"d24f3d37a15e2a2d3a9050fc4b355a2b","kruška":"d50ab3c3cf3c987088eecb0b37dd2657","die Erdbeere":"9a2ad83ab7dc139da823715e1161fefc","jagoda":"aaee19da7040af3e070c05248abc4924","die Tomate":"bfd5b70b72d803055be121834c1c2e03","paradajz":"fd185b6e31758789a6721f1df5c69957","die Kartoffel":"ee8a981839da2a71d4ff1022a3223261","krompir":"6e7ffd1ebb473f371c4528d47cb77bf1","die Zwiebel":"65d6ff6291f4fcbb016538a7608261ad","luk":"94a90d272a19e5c88fc62ecf5d640db3","das Kilo":"ecd7401feee03b619e54c023630ba4c2","kilo":"c285efbda22e96571a8769a4b1e0fb66","kosten":"6ed86b0c665722c7a4e817415dc462fa","koštati":"b1732745e86382418061424325e27eaa","bezahlen":"bb97ebaaebf668b90f104b81d2def139","platiti":"cb487768c8843fe41e10a4048d72f708","die Blume":"cb9f87c7e030c0016ac76414c81d1f7f","cvet":"ac5d1e9364a5aa67ca09fb067387af05","die Rose":"648f1bf586ebb9f0affc2f689802215e","ruža":"55ffbab1bfa8670101fe506d21fb7edf","der Strauß":"63c6d32a774c6e0a78057f31712529e1","buket":"1f164da5100991f87ef16fd80e797848","die Farbe":"6d7e64b8ee65c1fb553c15a632416275","boja":"fe4cfd26bbc6d3431b9809ebdcd19872","rot":"14422917a3eed689f5e5e0a84765b4ce","crvena":"929e1b8259bf8394ccd1fbde2b44563d","rosa":"0076b8fd2d74584813f4a657d3ee002c","roze":"afd3721f824e9cc082f81c571ca6b409","der Geburtstag":"81518852ea8ced9f6d51ab26bfb78b37","rođendan":"ce8a2e016a5628b6ebd8aa542802ca0e","der Schuh":"553b6c4acec8b0bef67e18b73f8d0dc2","cipela":"15bb12a434e6881f59573306c9921728","der Stiefel":"e5ce915942cdd1e36f5c3f7a1ba7ea2c","čizma":"cd62c83fc79958f5750edf28727f2fc1","der Fuß":"cc7c19b003a21f42aff5744fcf5211a2","stopalo":"b81a46c8850c1f335917e428b9f2f346","das Formular":"663ef0c79fbdc4a1e89b6caa01a7efb9","formular":"76897b844b752d5c6c63e182158dca2a","das Zimmer":"ac89d081d1d0348414ee21af309942e5","soba":"1f27fe595397a31895b081b864c96ba4","die Etage":"cdb092f05cfb225a7c42114eec662f74","sprat":"74e7e5d590ed66410ea75633991032d1","die Nacht":"6dd32be0fad817402289b99901d5c39d","noć":"944907231532fe16114944076bb5715d","das Frühstück":"fb1446c9e3e5628dec23159c7b44fa58","doručak":"74890ea888d16ba2b0f1b1edbea543cc"};
+const $ = id => document.getElementById(id);
+const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+const mixed = {id:'sve',sr:'Sve teme',de:'Alle Themen'};
+const all = themes.flatMap(theme => theme.words.map(([de,sr,dex,srx])=>({de,sr,dex,srx,theme})));
+const decks = [...themes, mixed];
+const cardsFor = topic => topic === mixed ? all : all.filter(item => item.theme === topic);
+const timeLabel = sec => [Math.floor(sec/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':');
+const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'dj').replace(/ß/g,'ss').trim();
+const noun = s => s.replace(/^(der|die|das) /,'<span class="article">$1</span> ');
+const reduce = () => !soundOn || matchMedia('(prefers-reduced-motion: reduce)').matches;
+function illustration(id){
+  return '<svg class="illustration" viewBox="0 0 200 120" aria-hidden="true"><use href="#ornament" fill="currentColor"/><use href="#pic-'+id+'"/></svg>';
+}
+for (const topic of decks){
+  const link=document.createElement('a'), count=cardsFor(topic).length;
+  link.className='tile'; link.dataset.theme=topic.id; link.href='#'+topic.id;
+  link.setAttribute('aria-label',topic.sr+' · '+count+' kartica');
+  link.innerHTML='<div class="vignette">'+illustration(topic.id)+'<span class="count">'+icon('cards')+count+'</span></div>'+
+      '<div class="caption"><div><strong>'+topic.sr+'</strong><small lang="de">'+topic.de+'</small></div>'+icon('chevron')+'</div>';
+  $('tiles').append(link);
+}
+for (const topic of [mixed,...themes]) $('scope').add(new Option(topic.sr,topic.id));
+
+let topic=null, set=[], queue=[], current=0, missed=new Set(), learned=new Set(), showingTranslation=false, reviewed=false;
+let busy=false, pending=null, advancing=null, elapsed=0, since=null, active=false, studyRound=0;
+let soundOn=true, speed=1, voiceSerial=0, currentButton=null, toastTimer;
+const audio=new Audio();
+const synth=window.speechSynthesis;
+let voices=synth?.getVoices()||[];
+synth?.addEventListener?.('voiceschanged',()=>{voices=synth.getVoices()});
+function notify(text){
+  const note=$('notice');
+  ($('book').open?$('book'):document.body).append(note);
+  note.textContent=text; note.hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>note.hidden=true,3200);
+}
+function paintAudio(){
+  $('sound').innerHTML=icon(soundOn?'sound':'mute');
+  $('sound').setAttribute('aria-pressed',soundOn);
+  $('sound').setAttribute('aria-label',soundOn?'Isključi zvuk':'Uključi zvuk');
+  $('sound').title=$('sound').getAttribute('aria-label');
+  document.querySelectorAll('.speed button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.rate)===speed));
+}
+function stopAudio(){
+  ++voiceSerial;
+  audio.onended=audio.onerror=null;
+  audio.pause();
+  if(synth && (synth.speaking || synth.pending)) synth.cancel();
+  currentButton?.classList.remove('speaking');
+  currentButton=null;
+}
+function speak(text,language,button,manual=false){
+  stopAudio();
+  if(manual && !soundOn){soundOn=true;paintAudio()}
+  if(!soundOn || document.hidden)return;
+  const serial=voiceSerial;
+  currentButton=button;
+  button?.classList.add('speaking');
+  const clear=()=>{if(serial===voiceSerial){button?.classList.remove('speaking');currentButton=null}};
+  const unavailable=()=>{
+    clear();
+    if(serial===voiceSerial && manual)notify((language==='de'?'Nemački':'Srpski')+' glas nije dostupan na ovom uređaju.');
+  };
+  let usingVoice=false;
+  function fallback(){
+    if(serial!==voiceSerial||usingVoice)return;
+    usingVoice=true;
+    if(!synth || !window.SpeechSynthesisUtterance){unavailable();return}
+    const lang=language==='de'?'de-DE':'sr-RS';
+    voices=synth.getVoices();
+    const candidates=voices.filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===language);
+    const best=candidates.find(v=>v.lang===lang && v.localService) || candidates.find(v=>v.lang===lang) || candidates[0];
+    if(!best && voices.length){unavailable();return}
+    const line=new SpeechSynthesisUtterance(text);
+    if(best)line.voice=best;
+    line.lang=best?.lang||lang;
+    line.rate=speed===1?1:.72;
+    line.onend=clear;
+    line.onerror=e=>{if(e.error==='canceled'||e.error==='interrupted')clear();else unavailable()};
+    try{synth.speak(line)}catch{unavailable()}
+  }
+  if(!clips[text]){fallback();return}
+  audio.src='DE-MAX-WORTTRAINER-A1/generated-elevenlabs/run-2/audio/'+clips[text]+'.mp3';
+  audio.playbackRate=speed; audio.preservesPitch=true;
+  audio.onended=clear;
+  audio.onerror=fallback;
+  audio.play().catch(e=>{if(e.name==='NotAllowedError'){clear();if(manual)fallback()}else fallback()});
+}
+function playCurrent(){
+  if(active && queue[current] && !$('book').open){
+    const side=$(showingTranslation?'reverse':'front');
+    const lang=showingTranslation?'sr':'de';
+    speak(queue[current][lang],lang,side.querySelector('.listen'));
+  }
+}
+function listen(text,language,shortLabel=false){
+  const b=document.createElement('button');
+  b.type='button';b.className='listen';
+  b.title='Poslušaj izgovor';
+  b.setAttribute('aria-label','Poslušaj '+(language==='de'?'na nemačkom':'na srpskom')+' – '+text);
+  b.innerHTML=(shortLabel?language.toUpperCase():'')+icon('sound');
+  b.onclick=()=>speak(text,language,b,true);
+  return b;
+}
+$('sound').onclick=()=>{
+  soundOn=!soundOn;stopAudio();paintAudio();if(soundOn)playCurrent();
+};
+document.querySelectorAll('.speed').forEach(el=>{
+  for(const [value,label] of [[.8,'Sporo'],[1,'Normalno']]){
+    const b=document.createElement('button');b.dataset.rate=value;b.textContent=label;
+    b.onclick=()=>{
+      if(speed===value)return;
+      const playing=currentButton;
+      speed=value;paintAudio();
+      if(playing && soundOn)playing.click();else if(soundOn)playCurrent();
+    };
+    el.append(b);
+  }
+});
+paintAudio();
+
+function shuffled(list){
+  const a=list.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+function ticks(){return elapsed+(since===null?0:performance.now()-since)}
+function paintClock(){$('clock').textContent=timeLabel(Math.floor(ticks()/1000))}
+function pause(){elapsed=ticks();since=null;paintClock()}
+function resume(){if(active && since===null && !document.hidden && !$('book').open)since=performance.now()}
+setInterval(()=>{if(since!==null)paintClock()},400);
+function resetTimers(){
+  clearTimeout(pending);clearTimeout(advancing);busy=false;
+  pause();stopAudio();
+}
+function start(repeat=false){
+  resetTimers();
+  if(!repeat){
+    elapsed=0;studyRound=1;learned.clear();missed.clear();set=cardsFor(topic);
+  }else studyRound++;
+  queue=shuffled(repeat?[...missed]:set);
+  current=0;active=true;
+  $('practice').hidden=false;$('summary').hidden=true;
+  $('topic-detail').lang=repeat?'sr-Latn':'de';
+  $('topic-detail').textContent=repeat?'Ponavljanje · '+studyRound+'. krug':topic.de;
+  paintClock();resume();render();
+}
+function paintScores(){
+  $('good').textContent=learned.size;$('bad').textContent=missed.size;
+  const bar=document.querySelector('.track');
+  bar.setAttribute('aria-valuemax',queue.length);
+  bar.setAttribute('aria-valuenow',current);
+  bar.firstElementChild.style.width=current/queue.length*100+'%';
+  $('position').textContent=Math.min(current+1,queue.length)+' / '+queue.length;
+  $('left').textContent='Preostalo '+Math.max(0,queue.length-current);
+}
+function buildFace(side,word,lang){
+  const de=lang==='de',term=word[lang],example=word[lang+'x'];
+  side.innerHTML='<div class="card-heading"><span class="language"><span class="flag"></span>'+(de?'Nemački':'Srpski')+'</span></div>'+
+    '<div class="word-zone"><div class="art-mini" data-theme="'+word.theme.id+'">'+illustration(word.theme.id)+'</div>'+
+    '<div class="word" lang="'+(de?'de':'sr-Latn')+'">'+(de?noun(term):term)+'</div></div>'+
+    '<div class="example"><p lang="'+(de?'de':'sr-Latn')+'">'+example+'</p></div>'+
+    '<button class="flip-label">'+icon('flip')+(de?'Dodirni za prevod':'Vrati na nemački')+'</button>';
+  side.querySelector('.card-heading').append(listen(term,lang));
+  side.querySelector('.example').append(listen(example,lang));
+  side.querySelector('.flip-label').onclick=flip;
+}
+function fit(){
+  if(!active)return;
+  for(const side of [$('front'),$('reverse')]){
+    const term=side.querySelector('.word'),zone=side.querySelector('.word-zone');
+    term.style.fontSize='';
+    let size=parseFloat(getComputedStyle(term).fontSize);
+    const multi=term.textContent.includes(' ');
+    const maxLines=multi && term.textContent.length>13?2:1;
+    while(size>17 && (term.scrollWidth>zone.clientWidth+1 || term.clientHeight>Math.min(size*1.16*maxLines+2,zone.clientHeight-3))){
+      size--;term.style.fontSize=size+'px';
+    }
+  }
+}
+function render(){
+  const item=queue[current];
+  busy=false;reviewed=false;showingTranslation=false;
+  $('yes').disabled=$('no').disabled=true;
+  $('faces').className='reset';$('front').inert=false;$('reverse').inert=true;
+  buildFace($('front'),item,'de');buildFace($('reverse'),item,'sr');
+  paintScores();fit();void $('faces').offsetWidth;
+  $('faces').classList.remove('reset');
+  playCurrent();
+}
+function flip(){
+  if(!active || busy || $('book').open)return;
+  busy=true;showingTranslation=!showingTranslation;reviewed=true;
+  const target=showingTranslation?'reverse':'front';
+  const keyboard=document.activeElement?.matches('.flip-label:focus-visible');
+  $('faces').style.transitionDuration=reduce()?'0s':'';
+  $('faces').classList.toggle('flipped',showingTranslation);
+  $('front').inert=showingTranslation;$('reverse').inert=!showingTranslation;
+  if(keyboard)$(target).querySelector('.flip-label').focus({preventScroll:true});
+  playCurrent();
+  pending=setTimeout(()=>{busy=false;$('yes').disabled=$('no').disabled=false},reduce()?0:390);
+}
+function grade(knows){
+  if(!active || busy || !reviewed || $('book').open)return;
+  stopAudio();busy=true;
+  const word=queue[current];
+  if(knows){learned.add(word);missed.delete(word)}else missed.add(word);
+  $('yes').disabled=$('no').disabled=true;
+  current++;paintScores();
+  if(!reduce())$('faces').classList.add(knows?'win':'loss');
+  advancing=setTimeout(()=>{
+    if(current===queue.length)finish();
+    else render();
+  },reduce()?0:210);
+}
+function finish(){
+  active=false;resetTimers();
+  $('practice').hidden=true;$('summary').hidden=false;
+  const pct=Math.round(100*learned.size/set.length);
+  $('percent').style.setProperty('--pct',pct+'%');
+  $('percent').firstElementChild.textContent=pct+'%';
+  $('outcome').textContent=missed.size?'Završen krug!':'Bravo, znaš sve reči!';
+  document.querySelector('#results .good b').textContent=learned.size;
+  document.querySelector('#results .bad b').textContent=missed.size;
+  $('duration').textContent='Vreme učenja · '+$('clock').textContent;
+  $('retry').hidden=!missed.size;
+  $('retry').textContent='Ponovi nepoznate reči ('+missed.size+')';
+  $('restart').textContent=missed.size?'Počni od početka':'Vežbaj ponovo';
+  $('outcome').focus({preventScroll:true});
+}
+$('yes').onclick=()=>grade(true);
+$('no').onclick=()=>grade(false);
+$('retry').onclick=()=>start(true);
+$('restart').onclick=()=>start(false);
+
+function route(){
+  resetTimers();active=false;
+  if($('book').open)$('book').close();
+  $('notice').hidden=true;
+  topic=decks.find(t=>t.id===location.hash.slice(1))||null;
+  $('app').classList.toggle('studying',!!topic);
+  $('back').hidden=!topic;$('brand').hidden=!!topic;
+  $('home').hidden=!!topic;$('training').hidden=!topic;
+  document.title=(topic?.sr||'Reči po temama')+' A1 · De-Max Tutin';
+  if(topic){
+    $('topic-title').textContent=topic.sr;
+    start();
+  }
+  window.scrollTo(0,0);
+}
+$('tiles').addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(!a||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0)return;
+  e.preventDefault();history.pushState(null,'',a.hash);route();
+});
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>requestAnimationFrame(fit));
+
+function searchBook(){
+  const term=normalize($('query').value);
+  const selected=decks.find(t=>t.id===$('scope').value);
+  const results=cardsFor(selected).filter(w=>normalize(w.de+' '+w.sr).includes(term))
+    .sort((u,v)=>u.de.replace(/^(der|die|das) /,'').localeCompare(v.de.replace(/^(der|die|das) /,''),'de'));
+  $('match').textContent=results.length?'Broj rezultata · '+results.length:'Nema rezultata. Pokušaj drugu reč.';
+  const fragment=document.createDocumentFragment();
+  for(const word of results){
+    const row=document.createElement('div');row.className='entry';
+    row.innerHTML='<div><strong lang="de">'+noun(word.de)+'</strong><small>'+word.sr+'</small></div>';
+    row.append(listen(word.de,'de',true),listen(word.sr,'sr',true));fragment.append(row);
+  }
+  $('entries').replaceChildren(fragment);
+  $('entries').scrollTop=0;
+}
+function syncViewport(){
+  if(!$('book').open)return;
+  const v=window.visualViewport;
+  $('book').style.setProperty('--vh',(v?.height||innerHeight)+'px');
+  $('book').style.setProperty('--vtop',(v?.offsetTop||0)+'px');
+}
+window.visualViewport?.addEventListener('resize',syncViewport);
+window.visualViewport?.addEventListener('scroll',syncViewport);
+$('dictionary').onclick=()=>{
+  stopAudio();pause();
+  $('query').value='';$('scope').value=topic?.id||mixed.id;
+  $('book').showModal();syncViewport();searchBook();$('query').focus();
+};
+$('query').oninput=searchBook;
+$('scope').onchange=searchBook;
+$('close').onclick=()=>$('book').close();
+$('book').onclick=e=>{if(e.target===$('book'))$('book').close()};
+$('book').onclose=()=>{stopAudio();$('notice').hidden=true;resume();requestAnimationFrame(fit)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAudio();pause()}else resume()});
+window.addEventListener('pagehide',()=>{stopAudio();pause()});
+window.addEventListener('pageshow',resume);
+window.addEventListener('keydown',e=>{
+  if(!active || $('book').open || e.repeat || e.ctrlKey || e.altKey || e.metaKey)return;
+  if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();flip()}
+  if(e.key==='ArrowRight')grade(true);
+  if(e.key==='ArrowLeft')grade(false);
+});
+route();
+</script>
+</body>
+</html>
