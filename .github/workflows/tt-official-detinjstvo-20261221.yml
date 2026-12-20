@@ -1,0 +1,55 @@
+name: TT Official - Detinjstvo u Tutinu (jedno citanje)
+on:
+  push:
+    branches: ['tt-official/detinjstvo-tutin-20261221-f2k']
+    paths: ['.github/workflows/tt-official-detinjstvo-20261221.yml']
+permissions: {}
+jobs:
+  narration:
+    if: github.repository == 'nemackidemax13-oss/A1-nivo' && github.ref == 'refs/heads/tt-official/detinjstvo-tutin-20261221-f2k' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Snimi naraciju ove price na srpskom
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        shell: python
+        run: |
+          import json, os, sys, urllib.request, urllib.error
+          from pathlib import Path
+          text = "U Tutinu nam je do škole trebalo deset minuta. A od škole do kuće… po dva sata.\n\nNa mostu preko Vidrenjaka čekao me drug. Iz svake ulice pridruži nam se još neko. Do škole nas već pun razred.\n\nČim zazvoni, bacimo torbe u sneg. Dve za stative, a ko donese loptu, taj bira ekipu!\n\nPrva grudva obično stigne za vrat. A ko je bacio? Onaj što se najviše smeje!\n\nNa brdu jedne sanke na nas petoricu. Kad odskočimo, sanke odu prve, a mi za njima!\n\nPorasli smo. Ispred srednje škole zaletimo se po ledu, pa da vidimo ko će dalje.\n\nDanas smo se razišli po svetu. Al’ čim u Tutinu padne sneg, opet čujem onaj glas s mosta…\n\n„Hajde, čekam te!“"
+          voice = 'F2kYsMGahtg8auErVXgY'
+          key = os.environ.get('ELEVENLABS_API_KEY')
+          if not key:
+              sys.exit('ElevenLabs is not configured')
+          url = 'https://api.elevenlabs.io/v1/text-to-speech/' + voice + '?output_format=mp3_44100_128'
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *a, **kw): return None
+          client = urllib.request.build_opener(NoRedirect)
+          for model in ('eleven_v4', 'eleven_v3'):
+              data = json.dumps(dict(text=text, model_id=model, language_code='sr')).encode()
+              req = urllib.request.Request(url, data=data, headers={'xi-api-key':key, 'Content-Type':'application/json', 'Accept':'audio/mpeg'})
+              try:
+                  with client.open(req,timeout=150) as reply:
+                      audio = reply.read()
+              except urllib.error.HTTPError as e:
+                  try:
+                      kind = json.loads(e.read())['detail']['status']
+                  except Exception:
+                      kind = 'unknown'
+                  if kind in ['invalid_model','invalid_model_id','model_not_found','unsupported_model','model_not_available','model_access_denied','model_not_supported'] and model=='eleven_v4' and e.code in (400,403,404,422):
+                      continue
+                  safe = kind if kind in ('voice_not_found','quota_exceeded','voice_access_denied','model_not_found','invalid_api_key','invalid_model_id','paid_plan_required','voice_not_allowed','model_access_denied','insufficient_credits','rate_limit_exceeded','missing_permissions','voice_not_available') else 'not_available'
+                  sys.exit(f'ElevenLabs HTTP {e.code}: {safe}')
+              if len(audio)<15000 or not (audio.startswith(b'ID3') or audio[0]==255):
+                  sys.exit('Unexpected response, expected MP3')
+              Path('TT_Detinjstvo_naracija.mp3').write_bytes(audio)
+              print(f'Saved {len(audio)} audio bytes using {model}')
+              break
+      - name: Sacuvaj samo zvucni zapis
+        uses: actions/upload-artifact@v4
+        with:
+          name: TT-Detinjstvo-naracija
+          path: TT_Detinjstvo_naracija.mp3
+          if-no-files-found: error
+          retention-days: 1
