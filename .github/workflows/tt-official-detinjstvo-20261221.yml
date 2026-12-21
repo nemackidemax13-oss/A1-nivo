@@ -1,4 +1,4 @@
-name: TT Official - Detinjstvo u Tutinu (samo novogodisnji kraj)
+name: TT Official - Detinjstvo u Tutinu (jasniji izgovor reci godina)
 on:
   push:
     branches: ['tt-official/detinjstvo-tutin-20261221-f2k']
@@ -17,7 +17,7 @@ jobs:
         run: |
           import json, os, sys, urllib.request, urllib.error
           from pathlib import Path
-          text = "Sada smo svi rasuti po svetu. Ali kada dođe Nova godina, ponovo smo u našem gradu. U Tutinu.\n\nI opet nam do kuće treba… po dva sata."
+          text = "Али када дође Нова година, поново смо у нашем граду."
           voice = 'F2kYsMGahtg8auErVXgY'
           key = os.environ.get('ELEVENLABS_API_KEY')
           if not key:
