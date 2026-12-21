@@ -1,4 +1,4 @@
-name: TT Official - Detinjstvo u Tutinu (jedno citanje)
+name: TT Official - Detinjstvo u Tutinu (samo novogodisnji kraj)
 on:
   push:
     branches: ['tt-official/detinjstvo-tutin-20261221-f2k']
@@ -17,7 +17,7 @@ jobs:
         run: |
           import json, os, sys, urllib.request, urllib.error
           from pathlib import Path
-          text = "U Tutinu nam je do škole trebalo deset minuta. A od škole do kuće… po dva sata.\n\nNa mostu preko Vidrenjaka čekao me drug. Iz svake ulice pridruži nam se još neko. Do škole nas već pun razred.\n\nČim zazvoni, bacimo torbe u sneg. Dve za stative, a ko donese loptu, taj bira ekipu!\n\nPrva grudva obično stigne za vrat. A ko je bacio? Onaj što se najviše smeje!\n\nNa brdu jedne sanke na nas petoricu. Kad odskočimo, sanke odu prve, a mi za njima!\n\nPorasli smo. Ispred srednje škole zaletimo se po ledu, pa da vidimo ko će dalje.\n\nDanas smo se razišli po svetu. Al’ čim u Tutinu padne sneg, opet čujem onaj glas s mosta…\n\n„Hajde, čekam te!“"
+          text = "Sada smo svi rasuti po svetu. Ali kada dođe Nova godina, ponovo smo u našem gradu. U Tutinu.\n\nI opet nam do kuće treba… po dva sata."
           voice = 'F2kYsMGahtg8auErVXgY'
           key = os.environ.get('ELEVENLABS_API_KEY')
           if not key:
@@ -43,13 +43,13 @@ jobs:
                   sys.exit(f'ElevenLabs HTTP {e.code}: {safe}')
               if len(audio)<15000 or not (audio.startswith(b'ID3') or audio[0]==255):
                   sys.exit('Unexpected response, expected MP3')
-              Path('TT_Detinjstvo_naracija.mp3').write_bytes(audio)
+              Path('TT_Novogodisnji_kraj.mp3').write_bytes(audio)
               print(f'Saved {len(audio)} audio bytes using {model}')
               break
       - name: Sacuvaj samo zvucni zapis
         uses: actions/upload-artifact@v4
         with:
-          name: TT-Detinjstvo-naracija
-          path: TT_Detinjstvo_naracija.mp3
+          name: TT-Novogodisnji-kraj
+          path: TT_Novogodisnji_kraj.mp3
           if-no-files-found: error
           retention-days: 1
